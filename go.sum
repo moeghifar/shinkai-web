@@ -33,8 +33,8 @@ github.com/moeghifar/libgo v0.6.5 h1:XaDS3FBS3CdB4HFolkLUNgmJU+XLV5Bf4Ydp40AOnos
 github.com/moeghifar/libgo v0.6.5/go.mod h1:NRZe5Ij7FzuqpRLplZVveKmrvyrl/bwzu+2w3qJMMWc=
 github.com/moeghifar/mainecoon v0.2.4 h1:YOR5VQthjL7JRX4SAhVHHptStjfZYT0RtdO1eOQUcDc=
 github.com/moeghifar/mainecoon v0.2.4/go.mod h1:J7kGE54s0zp3PtCyNi1eV8HIp1btIVfLy7g24E+s+l4=
-github.com/moeghifar/shinkai v0.0.0-20261230084746-04438c6de374 h1:hpLc1B+kIGiIq9AHEqKs7wNSdAG/Goo2FeE5DQ9SpL8=
-github.com/moeghifar/shinkai v0.0.0-20261230084746-04438c6de374/go.mod h1:TdvBKoUZ62GjMsaVHvRstHPgBkv49IRKQe2NFVL23fI=
+github.com/moeghifar/shinkai v0.0.0-20261230130934-91830c294fec h1:sRNPDcodg7s43PNmP6ZsmIrfBVqHP+qihvwkVQ5w4Yw=
+github.com/moeghifar/shinkai v0.0.0-20261230130934-91830c294fec/go.mod h1:TdvBKoUZ62GjMsaVHvRstHPgBkv49IRKQe2NFVL23fI=
 github.com/molecule-man/go-brrr v1.3.2-0.20261101111244-7f3bd1ff320b h1:nmBjbiedGGlb7TMOlvbY3dQgPc0Zal4sN2stR3PgrSc=
 github.com/molecule-man/go-brrr v1.3.2-0.20261101111244-7f3bd1ff320b/go.mod h1:7ybW6/7gA3oKY45jOfVNjSJDtrr6ea4tzbsTkjmQDC4=
 github.com/philhofer/fwd v1.2.1 h1:UtpS73q8bFgy/yH3gCq8LSNvj5gv/FowNOiWZa7uKwQ=
