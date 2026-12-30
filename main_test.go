@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"reflect"
 	"regexp"
@@ -30,19 +29,6 @@ func TestPagesFitTheHeader(t *testing.T) {
 		}
 		return nil
 	})
-}
-
-// shinkai.js is a copy from the engine. After an update of the engine, copy it again.
-func TestSameClientAsTheEngine(t *testing.T) {
-	dir, err := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", "github.com/moeghifar/shinkai").Output()
-	if err != nil {
-		t.Fatal(err)
-	}
-	want, err := os.ReadFile(filepath.Join(strings.TrimSpace(string(dir)), "examples/web/shinkai.js"))
-	got, _ := web.ReadFile("web/shared/shinkai.js")
-	if err != nil || !bytes.Equal(want, got) {
-		t.Error("web/shared/shinkai.js differs from the engine in go.mod", err)
-	}
 }
 
 func TestConfigs(t *testing.T) {

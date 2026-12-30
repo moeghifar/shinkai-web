@@ -84,9 +84,9 @@ On a server, put a proxy with `https` in front and add its address to `trusted_p
 
 ## Use the pages in your own app
 
-1. Copy [web/shared/shinkai.js](web/shared/shinkai.js): it talks to the engine and has no dependencies.
+1. Copy [web/shared/shinkai.js](web/shared/shinkai.js): it talks to the engine and has no dependencies. The [frontend guide](docs/frontend.md) explains how to use it safely.
 2. For the ready page, also copy the other files of [web/shared](web/shared). The page follows whatever the server asks for next, so another config needs no new code. Its name comes from `GET /api/app`, which answers `{"name": "Your app"}`.
-3. Colours and type are at the top of [theme.css](web/shared/theme.css). The rules are in the [design system](https://github.com/moeghifar/shinkai/tree/feat/login-initialization/.docs/design.md).
+3. Colours and type are at the top of [theme.css](web/shared/theme.css). The rules are in the [design system](docs/design.md), the logo files in [docs/logo](docs/logo/README.md).
 
 Plain HTML, CSS and JavaScript: no framework, no build step. Nothing is loaded from other servers, and the security header forbids it.
 

@@ -5,7 +5,7 @@
 //   // state.done: signed in. Otherwise ask for state.methods, then:
 //   state = await login.step(method, typed);
 //
-// Every call throws a ShinkaiError if the server says no. The guide is .docs/frontend.md.
+// Every call throws a ShinkaiError if the server says no. The guide is docs/frontend.md.
 
 const text = new TextEncoder();
 const base64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))

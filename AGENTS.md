@@ -19,6 +19,7 @@ Go **1.27.5** minimum (`go.mod`). Never lower it.
 main.go, server.go    commands, both servers      people.go, config.go, showcase.go    their own calls
 web/admin/            pages of the console        web/showcase/    pages of the showcase
 web/shared/           sign-in page, theme, fonts  test/            browser tests
+docs/                 frontend guide, design system, logo, pictures
 ```
 
 ## Non-negotiable rules
@@ -29,7 +30,7 @@ web/shared/           sign-in page, theme, fonts  test/            browser tests
    rule in `web/admin/weaker.js`.
 4. **Plain HTML, CSS and JavaScript.** No framework, no build step, nothing loaded from other servers, no inline code.
 5. **Never show a control that does nothing, or a state that isn't true.**
-6. **Always look at light and dark, desktop and phone.** The logo and the gold are fixed. Rules: `.docs/design.md` of the engine.
+6. **Always look at light and dark, desktop and phone.** The logo and the gold are fixed. Rules: `docs/design.md`.
 7. **Secrets never enter git.** Real values stay out of code, docs, logs and commits.
 
 ## Verify before reporting done
