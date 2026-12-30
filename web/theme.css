@@ -1,0 +1,61 @@
+/* The Shinkai theme: colours and type. What goes with what: .docs/design.md of the engine, and /design here. */
+@font-face { font-family: "M PLUS 2"; src: url("/fonts/m-plus-2.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "M PLUS 1 Code"; src: url("/fonts/m-plus-1-code.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+
+:root, .light, .dark {
+  --ground: light-dark(#EDF0F5, #10141F);
+  --surface: light-dark(#FFFFFF, #1A2030);
+  --ink: light-dark(#1D1810, #FBF4E4);
+  --quiet: light-dark(#5A5548, #B5B0A3);
+  --line: light-dark(#868B96, #6E7687);
+  --gold: light-dark(#A86A00, #FFB92E);
+  --indigo: light-dark(#2F4B7C, #A9BFEC);
+  --bad: light-dark(#A3211B, #FF9A8F);
+  --good: light-dark(#1C6B40, #7ED9A4);
+  --glow: #FFB92E;
+  --on-glow: #1D1810;
+  --text: "M PLUS 2", system-ui, sans-serif;
+  --code: "M PLUS 1 Code", ui-monospace, monospace;
+}
+:root { color-scheme: light dark; }
+.light { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.75rem var(--text); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, .t-title { font: 700 2.5rem/2.75rem var(--text); letter-spacing: -0.015em; }
+h2, .t-heading { font: 700 1.5rem/2rem var(--text); }
+h3 { font: 600 1rem/1.5rem var(--text); }
+p { max-width: 65ch; }
+.quiet { color: var(--quiet); font-size: .9375rem; line-height: 1.5rem; }
+.code { font: 500 1.0625rem/1.75rem var(--code); overflow-wrap: anywhere; }
+.problem { color: var(--bad); font-weight: 600; }
+.done-note { color: var(--good); font-weight: 600; }
+.problem:empty, .done-note:empty, .quiet:empty { display: none; }
+a, .link, summary { color: var(--indigo); }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+h1:focus, h3:focus { outline: none; }
+
+.field { display: grid; gap: 8px; }
+label { font-weight: 600; font-size: 1rem; line-height: 1.5rem; }
+input:not([type=checkbox]) {
+  width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+input.typed { font: 500 1.75rem/2.5rem var(--code); letter-spacing: .12em; }
+button {
+  min-height: 48px; padding: 8px 20px; border: 1px solid var(--line); border-radius: 4px;
+  background: transparent; color: var(--ink); font: 600 1rem/1.5rem var(--text); cursor: pointer;
+}
+button:hover { border-color: var(--ink); }
+button.main { background: var(--glow); border-color: var(--glow); color: var(--on-glow); }
+button.main:hover { background: #F0A60F; border-color: #F0A60F; }
+button.link { min-height: 44px; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+button:disabled { opacity: .55; cursor: progress; }
+
+.mark .blades { fill: var(--ink); }
+.mark .core { fill: var(--gold); }
+@media (max-width: 40rem) { h1, .t-title { font-size: 2rem; line-height: 2.25rem; } }

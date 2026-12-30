@@ -1,0 +1,10 @@
+{
+  "service_name": "Shinkai",
+  "login": { "options": [{ "steps": ["identifier_password", "pin"] }, { "steps": ["email_otp"] }] },
+  "methods": { "pin": {}, "email_otp": {} },
+  "mfa": { "confirm": "login" },
+  "notices": { "help": "https://example.com/help" },
+  "delivery": { "email": {
+    "from": "Shinkai <no-reply@example.com>", "type": "smtp", "host": "localhost", "port": 55495, "tls": "starttls",
+    "user_env": "SMTP_USER", "password_env": "SMTP_PASSWORD" } }
+}

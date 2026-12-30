@@ -1,0 +1,68 @@
+/* Sign in, and your account: one column on the left, the barrier at its side. */
+.gate { min-height: 100dvh; display: grid; grid-template-columns: minmax(20rem, 26rem) 1fr; gap: 104px; align-items: center; padding: 48px 0 48px max(24px, 9vw); overflow: hidden; }
+.gate .column { grid-column: 1; grid-row: 1; display: grid; gap: 24px; }
+.gate form, .desk form { display: grid; gap: 24px; }
+.gate .mark { grid-column: 2; grid-row: 1; width: min(88vh, 58vw); justify-self: start; }
+.gate .blades { transform-origin: 128px 128px; transform: rotate(calc(var(--turns, 0) * 180deg)); transition: transform .5s cubic-bezier(.3, 0, .1, 1); }
+.gate .core { fill: transparent; stroke: var(--line); stroke-width: 1.5; transition: fill .5s; }
+.gate.open .core { fill: var(--glow); stroke: none; }
+.ways { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.ways:empty { display: none; }
+.choices { display: grid; gap: 12px; }
+.choices button { text-align: left; }
+.qr { width: 232px; padding: 16px; background: #FFFFFF; border-radius: 4px; }
+.qr svg { display: block; width: 200px; height: 200px; fill: #1D1810; }
+#qr-block { display: grid; gap: 12px; }
+summary { cursor: pointer; min-height: 44px; line-height: 44px; }
+.code-list { list-style: none; display: grid; margin-bottom: 24px; font: 500 1rem/1.75rem var(--code); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; }
+.facts dt { color: var(--quiet); }
+.facts dd { overflow-wrap: anywhere; }
+#home { display: grid; gap: 24px; }
+
+@media (max-width: 52rem) {
+  .gate { grid-template-columns: minmax(0, 28rem); align-content: start; gap: 32px; padding: 32px 24px; }
+  .gate .mark { grid-column: 1; grid-row: 1; width: 96px; }
+  .gate .column { grid-row: 2; }
+}
+
+/* The desk */
+.bar { padding: 24px max(24px, 9vw) 0; }
+.home-link { display: inline-block; }
+.bar .mark { display: block; width: 48px; }
+.desk { padding: 32px max(24px, 9vw) 104px; display: grid; gap: 24px; }
+#work { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 26rem); gap: 72px 104px; align-items: start; }
+#work > section { display: grid; gap: 24px; }
+.row { grid-template-columns: 1fr max-content; align-items: end; gap: 12px !important; }
+#person { display: grid; gap: 24px; padding: 24px; background: var(--surface); }
+#person-name { font: 700 1.25rem/1.75rem var(--text); overflow-wrap: anywhere; }
+.actions { display: grid; gap: 24px; }
+.actions p { margin-top: 8px; }
+.check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
+.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--glow); }
+.check label { font-weight: 400; }
+.blocked { color: var(--bad); font-weight: 600; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+dialog { max-width: 28rem; border: 0; border-radius: 4px; padding: 32px; background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: rgb(16 20 31 / .6); }
+dialog form { display: grid; gap: 16px !important; }
+@media (max-width: 64rem) { #work { grid-template-columns: minmax(0, 36rem); } }
+@media (max-width: 30rem) { .row { grid-template-columns: 1fr; } }
+
+/* The design sheet: both themes side by side, whatever the system uses */
+.sheets { display: grid; grid-template-columns: 1fr 1fr; }
+.sheets h1 { grid-column: 1 / -1; padding: 48px max(24px, 4vw) 32px; }
+.sheet { display: grid; gap: 24px; align-content: start; padding: 48px max(24px, 4vw) 72px; background: var(--ground); color: var(--ink); }
+.sheet-head { display: flex; align-items: center; gap: 24px; }
+.sheet-head .mark { width: 96px; }
+.swatches { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 24px 16px; }
+.swatch { display: grid; }
+.chip { height: 72px; border: 1px solid var(--line); margin-bottom: 8px; }
+.s-ground .chip { background: var(--ground); } .s-surface .chip { background: var(--surface); }
+.s-ink .chip { background: var(--ink); } .s-quiet .chip { background: var(--quiet); }
+.s-line .chip { background: var(--line); } .s-gold .chip { background: var(--gold); }
+.s-glow .chip { background: var(--glow); } .s-indigo .chip { background: var(--indigo); }
+.s-bad .chip { background: var(--bad); } .s-good .chip { background: var(--good); }
+@media (max-width: 52rem) { .sheets { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

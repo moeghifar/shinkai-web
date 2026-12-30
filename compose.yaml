@@ -1,0 +1,40 @@
+# The whole system on your own machine: database, engine and pages. Not for the internet: one database user, no TLS.
+name: shinkai-ui
+
+x-ui: &ui
+  build: .
+  image: shinkai-ui:local
+  environment:
+    DB_DSN: postgres://postgres:local-only@db:5432/shinkai?sslmode=disable
+    SHINKAI_DB_INSECURE: "true" # the network below never leaves this machine
+    SHINKAI_MASTER_KEY: ${SHINKAI_MASTER_KEY:?make one with openssl rand -base64 32 and keep it, see README.md}
+    OPERATORS: ${OPERATORS:-}
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  db:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    environment:
+      POSTGRES_PASSWORD: local-only # the port is not published
+      POSTGRES_DB: shinkai
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "shinkai"]
+      interval: 2s
+      retries: 30
+
+  migrate:
+    <<: *ui
+    command: ["migrate"]
+    depends_on: { db: { condition: service_healthy } }
+
+  ui:
+    <<: *ui
+    ports: ["127.0.0.1:8080:8080"]
+    stop_grace_period: 40s
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+volumes:
+  db:

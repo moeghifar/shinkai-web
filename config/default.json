@@ -1,0 +1,6 @@
+{
+  "service_name": "Shinkai",
+  "login": { "options": [{ "steps": ["identifier_password"], "mfa": "required" }] },
+  "methods": { "mfa_authenticator": {}, "recovery_codes": {} },
+  "mfa": { "mode": "optional", "methods": ["mfa_authenticator"], "confirm": "login" }
+}

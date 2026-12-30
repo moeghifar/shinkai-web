@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Desk</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/pages.css">
+  <script src="/desk.js" type="module"></script>
+</head>
+<body class="working">
+  <header class="bar"><a href="/" class="home-link" aria-label="Shinkai, your account"><svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
+      <path class="blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/>
+      <circle class="core" cx="128" cy="128" r="30"/>
+    </svg></a></header>
+  <main class="desk">
+    <h1>Desk</h1>
+    <p id="problem" class="problem" role="alert"></p>
+    <p id="note" class="done-note" role="status"></p>
+    <div id="work" hidden>
+      <section aria-labelledby="find-title">
+        <h2 id="find-title">Find a person</h2>
+        <form id="find" method="post" class="row">
+          <div class="field">
+            <label for="who">Email, written in full</label>
+            <input id="who" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="254">
+          </div>
+          <button class="main">Find</button>
+        </form>
+        <div id="person" hidden>
+          <h3 id="person-name" tabindex="-1"></h3>
+          <dl id="facts" class="facts"></dl>
+          <div class="actions">
+            <div><button type="button" data-action="unlock">Unlock</button><p class="quiet">Ends the waiting time after wrong tries.</p></div>
+            <div><button type="button" data-action="reset-mfa">Remove authenticator</button><p class="quiet">For a lost phone. Signs the person out everywhere. The next login asks for a new authenticator.</p></div>
+            <div><button type="button" data-action="reset-pin">Remove PIN</button><p class="quiet">Signs the person out everywhere. The next login asks for a new PIN if your config uses one.</p></div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="add-title">
+        <h2 id="add-title">Add a person</h2>
+        <form id="add" method="post">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="off" required maxlength="254">
+          </div>
+          <div class="field">
+            <label for="new-password">Password</label>
+            <input id="new-password" type="password" autocomplete="new-password" required maxlength="256" aria-describedby="password-hint">
+            <p id="password-hint" class="quiet">At least 15 characters. A few random words are fine.</p>
+          </div>
+          <p class="check"><input id="proven" type="checkbox" required><label for="proven">I have checked that this email belongs to the person</label></p>
+          <button>Add person</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <dialog id="sure" aria-labelledby="sure-title">
+    <form method="dialog">
+      <h2 id="sure-title"></h2>
+      <p id="sure-text"></p>
+      <div class="buttons"><button value="yes" id="sure-yes"></button><button value="no" autofocus>Cancel</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

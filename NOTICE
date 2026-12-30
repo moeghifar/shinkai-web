@@ -1,0 +1,9 @@
+Shinkai UI
+Copyright 2026 M Ghiyast Farisi
+
+This product contains:
+
+- QR Code Generator for JavaScript (web/qrcode.js), Copyright (c) 2009 Kazuhiko Arase, MIT License,
+  https://github.com/kazuhikoarase/qrcode-generator
+- M PLUS 2 and M PLUS 1 Code (web/fonts), Copyright 2021 The M+ FONTS Project Authors, SIL Open Font License 1.1,
+  see web/fonts/OFL.txt
