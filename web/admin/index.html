@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>People · Shinkai admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/people.js" type="module"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M9 6.5h10.5M9 12h10.5M9 17.5h10.5M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4M12 17v.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16v.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 6L4.5 9.5 8 13"/><path d="M5 9.5h9a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8H18"/></symbol></svg>
+  <header class="bar">
+    <div class="bar__in">
+      <a class="brand" href="/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="mark__blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle class="mark__core" cx="128" cy="128" r="30"/></svg>Shinkai <span>Admin</span></a>
+      <span class="bar__app" id="service" hidden></span>
+      <nav class="nav" aria-label="Areas">
+        <a href="/" aria-current="page">People</a>
+        <a href="/config">Config</a>
+      </nav>
+      <div class="me" id="me" hidden>
+        <span class="me__avatar" id="me-letter" aria-hidden="true"></span>
+        <span class="me__who"><span id="me-email"></span><small>Operator</small></span>
+      </div>
+    </div>
+  </header>
+  <p class="boot" id="boot" role="status">Loading…</p>
+  <main class="page gate" id="gate" hidden>
+    <div class="card gate__card">
+      <h1 id="gate-title" tabindex="-1"></h1>
+      <p id="gate-text"></p>
+      <a class="btn btn--primary" id="gate-link" href="/signin">Sign in</a>
+      <button class="btn btn--primary" id="gate-retry" type="button" hidden>Try again</button>
+    </div>
+  </main>
+  <div class="state" id="state" hidden>
+    <div class="state__in">
+      <dl class="state__list" id="overview" aria-label="System state"></dl>
+      <p class="state__log"><svg class="icon" aria-hidden="true"><use href="#i-log"/></svg>Every action is written to the log</p>
+    </div>
+  </div>
+  <main class="page" id="work" hidden>
+    <h1 class="visually-hidden">People</h1>
+    <div class="find">
+      <form class="find__form" id="find" method="post" role="search">
+        <label for="who">Find a person by email address</label>
+        <span class="input-wrap">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="input input--lead" id="who" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="who-hint who-problem" required>
+        </span>
+        <button class="btn btn--ink" id="find-button">Find</button>
+        <p class="msg msg--error find__hint" id="who-problem" role="alert" hidden></p>
+        <p class="find__hint" id="who-hint">Full address only. Addresses are stored encrypted, so there is no list to browse.</p>
+      </form>
+      <button class="btn add" id="add-open" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add a person</button>
+    </div>
+    <div class="notice notice--ok added" id="added" role="status" tabindex="-1" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p id="added-text"></p></div>
+
+    <article class="card person" id="person" aria-labelledby="person-name" hidden>
+      <header class="person__head">
+        <span class="person__avatar" id="person-letter" aria-hidden="true"></span>
+        <h2 id="person-name" tabindex="-1"></h2>
+        <span id="person-badges" class="person__badges"></span>
+      </header>
+      <div class="person__block" id="block"></div>
+      <div class="facts">
+        <section aria-labelledby="f-activity"><h3 id="f-activity">Activity</h3><dl class="rows" id="activity"></dl></section>
+        <section aria-labelledby="f-methods"><h3 id="f-methods">Sign-in methods</h3><dl class="rows" id="methods"></dl></section>
+      </div>
+      <div class="actions" id="actions"></div>
+    </article>
+
+    <section class="empty" id="empty">
+      <h2>On a call with somebody who can't sign in?</h2>
+      <ol>
+        <li>Ask for the email address and find the person above.</li>
+        <li>A red notice means the account is blocked after 10 or more wrong tries. Unlock it when you are sure who is calling.</li>
+        <li>No notice, but still "wait"? After a few quick wrong tries the engine slows down one connection for about a minute. That passes by itself and can't be ended here: ask the person to wait a minute, then try once, slowly.</li>
+      </ol>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="sure" aria-labelledby="sure-title" aria-describedby="sure-text">
+    <form method="dialog">
+      <h2 id="sure-title"></h2>
+      <p><strong class="dialog__who" id="sure-who"></strong></p>
+      <p id="sure-text"></p>
+      <div class="dialog__buttons"><button class="btn" value="no" autofocus>Cancel</button><button class="btn btn--danger-solid" value="yes" id="sure-yes"></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="add" aria-labelledby="add-title">
+    <form id="add-form" method="post" class="stack">
+      <h2 id="add-title">Add a person</h2>
+      <div class="field"><label for="email">Email</label>
+        <input class="input" id="email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
+      <div class="field"><label for="new-password">Password</label>
+        <input class="input" id="new-password" type="password" autocomplete="new-password" maxlength="256" aria-describedby="password-hint add-problem" required>
+        <p class="msg" id="password-hint"></p></div>
+      <label class="check"><input id="proven" type="checkbox" required>I have checked that this email belongs to the person</label>
+      <p class="msg msg--error" id="add-problem" role="alert" hidden></p>
+      <div class="dialog__buttons"><button class="btn" type="button" id="add-cancel">Cancel</button><button class="btn btn--ink" id="add-button">Add person</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

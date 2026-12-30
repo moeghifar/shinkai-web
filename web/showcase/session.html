@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Example session · Shinkai showcase</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/showcase.css">
+  <script src="/session.js" type="module"></script>
+</head>
+<body>
+  <a class="sc-skip" href="#main">Skip to the content</a>
+  <header class="bar"><div class="bar__in sc-wide">
+    <a class="brand" href="/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="mark__blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle class="mark__core" cx="128" cy="128" r="30"/></svg>Shinkai <span>Showcase</span></a>
+    <nav class="nav" aria-label="Showcase">
+      <a href="/session" aria-current="page">Example session</a>
+      <a href="/pages">Every page</a>
+      <a href="/design">Design</a>
+    </nav>
+  </div></header>
+  <main class="run sc-wide" id="main">
+    <div class="run__head">
+      <h1>Example session</h1>
+      <p>The real sign-in page, and every call it makes to the server.</p>
+      <div class="notice notice--warn" id="changed" role="status" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 8v4.5M12 16v.01"/></svg>
+        <span><strong>The config changed</strong>The server now runs another config than this page started with.</span>
+        <button class="btn btn--compact" type="button" id="restart">Start again</button>
+      </div>
+    </div>
+
+    <section class="run__page" aria-label="The sign-in page and what you need for it">
+      <div class="props">
+        <div class="prop">
+          <div class="prop__text"><strong>An example person</strong><span id="person-text">A made-up address with a random password, on this server.</span></div>
+          <div class="prop__buttons"><button class="btn btn--compact" type="button" id="again" hidden>Sign in again as this person</button><button class="btn btn--ink btn--compact" type="button" id="person">Create an example person</button></div>
+        </div>
+        <p class="msg msg--error" id="person-msg" role="alert" hidden></p>
+        <div class="prop" id="phone">
+          <div class="prop__text"><strong>An example authenticator</strong><span id="phone-text">It plays the phone, only for this example. It has no key yet: the server gives one when it asks to add an authenticator.</span></div>
+          <div class="phone" id="phone-live" hidden>
+            <span class="phone__now" id="phone-now"><output class="phone__code" id="phone-code" aria-label="Code of the example authenticator"></output><span class="phone__left" id="phone-left"></span></span>
+            <button class="btn btn--compact" type="button" id="phone-type">Type it for me</button>
+            <button class="btn btn--compact" type="button" id="codes-type" hidden>Type a recovery code</button>
+          </div>
+        </div>
+      </div>
+      <div class="si-page"><div class="si-stage"><div id="signin"></div></div></div>
+    </section>
+
+    <section class="run__log" aria-labelledby="log-title">
+      <div class="break" id="break">
+        <div class="break__text"><h2>Try to break it</h2><p id="break-text" role="status">Start a sign-in first. Then you can try to get in without finishing it.</p></div>
+        <div class="break__buttons">
+          <button class="btn btn--danger btn--compact" type="button" id="skip" hidden>Skip this step</button>
+          <button class="btn btn--danger btn--compact" type="button" id="replay" hidden>Send the old ticket again</button>
+        </div>
+      </div>
+      <div class="run__calls" id="pane" tabindex="0" role="group" aria-labelledby="log-title">
+      <h2 id="log-title">Calls to the server</h2>
+      <p class="sc-note">Passwords, codes, tickets, keys of authenticators and recovery codes are hidden here. This page never stores them.</p>
+      <ol class="calls" id="calls"></ol>
+      <p class="visually-hidden" role="status" id="heard"></p>
+      <section class="session" id="session" aria-labelledby="session-title" tabindex="-1" hidden>
+        <h2 id="session-title">The session</h2>
+        <dl class="rows" id="session-facts"></dl>
+      </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* The sign-in and account page, drawn by signin.js. Sizes follow the box the page sits in and not the window
+   (container queries), so the same code is right as a whole page, in the gallery and beside the example session. */
+
+.si-page { container: si-page / inline-size; display: grid; min-height: 100dvh; }
+.si-stage {
+  /* anchored at the top, not centred by its height: the title and the first field stay where they are from step to step */
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; padding: clamp(24px, 14dvh, 144px) 24px 24px;
+  /* a little warm light behind the card: the only place where the gold is air and not ink */
+  background: radial-gradient(36rem 28rem at 50% 42%, light-dark(rgb(196 138 20 / 0.16), rgb(255 185 46 / 0.07)), transparent 72%);
+}
+
+.si {
+  width: 100%; max-width: 440px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--top-light);
+  overflow: hidden;
+}
+.si__panel { padding: 32px 40px 20px; }
+.si__noscript { padding: 32px 40px; }
+.si .steps { min-height: 24px; white-space: nowrap; }
+.si .app { min-width: 0; }
+.si .app:has(> span:last-child:empty) { visibility: hidden; } /* the name isn't known yet */
+.si .app > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.si .app__tile { flex: none; }
+.si__tile--mark { background: none; }
+.si__tile--mark svg { width: 32px; height: 32px; }
+
+.si__head { margin-top: 28px; }
+.si__title { font-weight: 650; font-size: 28px; line-height: 34px; letter-spacing: -0.022em; text-wrap: balance; }
+.si__sub { margin-top: 4px; min-height: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; color: var(--ink-2); text-wrap: pretty; }
+.si__sub:has(strong) { flex-wrap: nowrap; white-space: nowrap; }
+.si__sub strong { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 600; }
+
+.si__link {
+  min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  color: var(--gold-text); font: 550 14px/20px var(--sans); font-variant-numeric: tabular-nums;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.si__link:hover { text-decoration-thickness: 2px; }
+.si__link:disabled { color: var(--ink-2); text-decoration: none; cursor: default; }
+.si__sub .si__link { margin-block: -12px; font-size: 15px; }
+
+.si__form { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); }
+.si__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+.si__main { margin-top: 20px; }
+.si__alt { min-height: 44px; margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 16px; }
+.si__alt .btn { margin-bottom: 12px; }
+.si__late { opacity: 0; animation: si-late 1ms linear 200ms forwards; } /* only a slow server shows it */
+@keyframes si-late { to { opacity: 1; } }
+
+.si__quiet {
+  min-height: 48px; padding: 2px 14px;
+  border-top: 1px solid var(--line); background: light-dark(#FAF9F6, #1C1915);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--ink-2); font-size: 13px; line-height: 18px;
+}
+.si__quiet svg { width: 18px; height: 18px; }
+.si__quiet a { color: inherit; padding: 15px 0; white-space: nowrap; }
+.si__quiet a:hover { color: var(--ink); }
+
+/* choosing a way */
+.si__ways { display: grid; gap: 8px; }
+.si__ways .btn { justify-content: flex-start; padding-inline: 14px; }
+.si__ways .btn span { flex: 1; text-align: left; }
+.si__ways .btn .icon:last-child { color: var(--ink-2); }
+
+/* authenticator: with room, the QR code leads; on a phone the app on the same phone does */
+.si__setup { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px 20px; }
+.si__setup > .field { grid-column: 1 / -1; }
+.si__setup > .si__qr { grid-column: 1; grid-row: 1; }
+.si__setup > .si__key { grid-column: 2; grid-row: 1; }
+.si__open, .si__narrow { display: none; }
+.si__key { display: grid; gap: 6px; align-content: start; }
+.si__key .key__value { white-space: normal; }
+.si__key .btn { margin-top: 2px; justify-self: start; }
+.si__qr { display: grid; gap: 8px; align-content: start; color: var(--ink-2); font-size: 13px; line-height: 18px; }
+
+/* recovery codes */
+.si__codes {
+  list-style: none; display: grid; gap: 0; padding: 10px 16px;
+  border: 1px solid var(--line-strong); border-radius: 12px; background: var(--sunken);
+  font: 500 13px/24px var(--mono); overflow-wrap: anywhere;
+}
+.si__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.si__saved .msg { margin-bottom: 8px; }
+.si__saved { margin-bottom: -20px; }
+
+/* signed in */
+.si .si__facts > div { grid-template-columns: 64px minmax(0, 1fr); }
+.si .si__facts > div:first-child { border-top: 0; }
+.si__left { color: var(--ink-2); font-weight: 400; }
+
+@container si-page (max-width: 480px) {
+  .si-stage { align-content: stretch; padding: 20px 24px 16px; background: var(--surface); }
+  .si { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; max-width: none; border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
+  .si__panel { padding: 0; }
+  .si__title { font-size: 24px; line-height: 30px; }
+  .si__quiet { align-self: end; align-items: flex-start; justify-content: flex-start; padding: 16px 0 0; border: 0; background: none; }
+  .si__quiet svg { margin-top: 1px; }
+  .si__quiet a { padding: 13px 0; }
+
+  .si__form:has(.si__setup) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+  .si__form:has(.si__setup) > .si__body, .si__setup, .si__key { display: contents; }
+  .si__form:has(.si__setup) > *, .si__setup > *, .si__key > * { grid-column: 1 / -1; }
+  .si__setup > .si__open { display: flex; grid-column: 1; grid-row: 1; padding-inline: 12px; }
+  .si__key > .btn { grid-column: 2; grid-row: 1; min-height: 48px; margin: 0; font-size: 15px; }
+  .si__setup > .si__key { grid-column: auto; grid-row: auto; }
+  .si__key > .label { grid-row: 2; margin-top: 14px; font-weight: 400; font-size: 13px; color: var(--ink-2); }
+  .si__key > .key__value { grid-row: 3; }
+  .si__setup > .field { grid-row: 4; margin-top: 16px; }
+  .si__form:has(.si__setup) > .si__main { grid-row: 5; }
+  .si__form:has(.si__setup) > .si__alt { grid-row: 6; }
+  .si__setup > .si__qr { grid-column: 1 / -1; grid-row: 7; padding-top: 20px; border-top: 1px solid var(--line); grid-template-columns: 112px 1fr; gap: 16px; align-items: center; }
+  .si__qr .qr__code { width: 112px; height: 112px; padding: 8px; }
+  .si__wide { display: none; }
+  .si__narrow { display: inline; }
+}
+@container si-page (max-width: 400px) {
+  .si__setup > .si__open, .si__key > .btn { padding-inline: 10px; }
+  .si__setup > .si__open .icon, .si__key > .btn .icon { display: none; }
+}
+@container si-page (max-width: 359px) {
+  .si-stage { padding-inline: 16px; }
+  .si .steps__bar { display: none; }
+  .si__title { font-size: 22px; }
+  .si__setup > .si__open, .si__key > .btn { font-size: 14px; line-height: 18px; white-space: normal; text-align: center; }
+  .si__codes { padding-inline: 10px; font-size: 12px; }
+}

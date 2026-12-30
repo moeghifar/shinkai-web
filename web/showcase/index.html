@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Shinkai showcase</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/showcase.css">
+  <script src="/showcase.js" type="module"></script>
+</head>
+<body>
+  <a class="sc-skip" href="#main">Skip to the content</a>
+  <header class="bar"><div class="bar__in">
+    <a class="brand" href="/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="mark__blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle class="mark__core" cx="128" cy="128" r="30"/></svg>Shinkai <span>Showcase</span></a>
+    <nav class="nav" aria-label="Showcase">
+      <a href="/session">Example session</a>
+      <a href="/pages">Every page</a>
+      <a href="/design">Design</a>
+    </nav>
+  </div></header>
+  <main class="page sc-start" id="main">
+    <h1>The sign-in pages of Shinkai, working</h1>
+    <p class="sc-lede">Shinkai is an open-source login engine for Go. Its server decides every next step of a sign-in and the page only follows, so a step can't be skipped from the browser. Here the ready pages run against a real engine.</p>
+
+    <div class="sc-ways">
+      <a class="sc-way sc-way--main" href="/session">
+        <strong>Run an example session <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-5.5-5.5M19 12l-5.5 5.5"/></svg></strong>
+        <span>Sign in as a made-up person and watch every call to the server as it happens. Then try to skip a step.</span>
+      </a>
+      <a class="sc-way" href="/pages">
+        <strong>See every page <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-5.5-5.5M19 12l-5.5 5.5"/></svg></strong>
+        <span>Each state the engine can ask for, in light and dark, at desk and phone size.</span>
+      </a>
+    </div>
+
+    <section class="sc-now" aria-labelledby="now">
+      <h2 id="now">What this showcase is set to</h2>
+      <dl class="rows" id="about"><div><dt>Config</dt><dd>Asking the server…</dd></div></dl>
+      <p class="sc-note">The config is a file of the server. When it changes, these pages follow without a new line of code.</p>
+      <p class="sc-note"><a href="/signin">Open the sign-in page alone</a></p>
+    </section>
+
+    <section class="sc-use" aria-labelledby="use">
+      <h2 id="use">Use the pages in your own app</h2>
+      <p>Two files do the work. Copy them next to your own page, and put the Shinkai API on the same address under <code class="code">/v1</code>.</p>
+      <ol class="sc-files">
+        <li><a class="code" href="/shinkai.js">shinkai.js</a><span>The login itself: it makes the key of this browser, signs every call and keeps the ticket in memory. No dependencies, works with every framework.</span></li>
+        <li><a class="code" href="/signin.js">signin.js</a><span>The page you see here, for every state. It needs <a class="code" href="/qrcode.js">qrcode.js</a>, <a class="code" href="/theme.css">theme.css</a> and <a class="code" href="/pages.css">pages.css</a> beside it.</span></li>
+      </ol>
+      <div class="sc-codes">
+        <figure class="sc-code"><figcaption>The ready page</figcaption>
+<pre tabindex="0"><code>import { signIn } from './signin.js';
+
+signIn(document.querySelector('main'), {
+  app: 'Your app',
+}).boot();</code></pre></figure>
+        <figure class="sc-code"><figcaption>Or your own page, with only shinkai.js</figcaption>
+<pre tabindex="0"><code>import { Login } from './shinkai.js';
+
+const login = new Login();
+let state = await login.start('identifier_password', {
+  identifier, password,
+});
+// state.done: signed in. Otherwise ask for state.methods, then:
+state = await login.step(method, typed);</code></pre></figure>
+      </div>
+      <p class="sc-note">Every call throws a <code class="code">ShinkaiError</code> if the server says no. The whole guide is <a href="https://github.com/moeghifar/shinkai/blob/main/.docs/frontend.md">.docs/frontend.md</a> in the engine.</p>
+    </section>
+  </main>
+</body>
+</html>

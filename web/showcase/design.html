@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Design · Shinkai showcase</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/showcase.css">
+  <script src="/design.js" type="module"></script>
+</head>
+<body>
+  <a class="sc-skip" href="#main">Skip to the content</a>
+  <header class="bar"><div class="bar__in">
+    <a class="brand" href="/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="mark__blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle class="mark__core" cx="128" cy="128" r="30"/></svg>Shinkai <span>Showcase</span></a>
+    <nav class="nav" aria-label="Showcase">
+      <a href="/session">Example session</a>
+      <a href="/pages">Every page</a>
+      <a href="/design" aria-current="page">Design</a>
+    </nav>
+  </div></header>
+  <main class="page" id="main">
+    <h1>Design</h1>
+    <p class="sc-lede">Everything the pages are made of, read from the real <a class="code" href="/theme.css">theme.css</a> while this page loads. The contrast numbers are measured here from the colours your browser uses, not typed in.</p>
+    <div class="sheets" id="sheets"></div>
+    <template id="sheet">
+      <h2><svg viewBox="0 0 256 256" aria-hidden="true"><path class="mark__blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle class="mark__core" cx="128" cy="128" r="30"/></svg><span data-name></span></h2>
+      <section>
+        <h3>Colour pairs</h3>
+        <p>Text needs 4.5 to 1 against its ground; lines of controls and large signs need 3 to 1 (WCAG 2.2 AA).</p>
+        <table class="pairs"><thead><tr><th scope="col">Pair</th><th scope="col">Used for</th><th scope="col">Contrast</th></tr></thead><tbody data-pairs></tbody></table>
+      </section>
+      <section>
+        <h3>Type</h3>
+        <p>Instrument Sans for everything people read, JetBrains Mono for keys, codes and what the server said. Both are served by this server.</p>
+        <div class="type">
+          <div><small>28 / 34, 650</small><span class="t-title">Add an authenticator app</span></div>
+          <div><small>20 / 26, 650</small><span class="t-head">Calls to the server</span></div>
+          <div><small>15 / 22, 400</small><span class="t-body">The server decides every next step, and the page only follows.</span></div>
+          <div><small>14 / 20, 550</small><span class="t-label">Recovery code</span></div>
+          <div><small>13 / 18, 400</small><span class="t-small">Each code works once.</span></div>
+          <div><small>mono 14 / 24</small><span class="t-mono">JBSW Y3DP EHPK 3PXP 012 345</span></div>
+        </div>
+      </section>
+      <section>
+        <h3>Space and corners</h3>
+        <p>Steps of space in pixels: inside a field group, between fields, between blocks, around a panel.</p>
+        <div class="space" data-space></div>
+        <div class="radii" data-radii></div>
+      </section>
+      <section>
+        <h3>Buttons</h3>
+        <p>One gold button per page: the next step. Ink for the main action of a tool, red only where something is lost. A target is at least 44 pixels high.</p>
+        <div class="bits">
+          <button class="btn btn--primary" type="button">Continue</button>
+          <button class="btn btn--ink" type="button">Find</button>
+          <button class="btn" type="button">Copy key</button>
+          <button class="btn btn--quiet" type="button">Cancel</button>
+          <button class="btn btn--danger" type="button">Remove authenticator</button>
+        </div>
+        <div class="bits">
+          <button class="btn btn--primary" type="button" aria-busy="true" disabled>Checking…</button>
+          <button class="btn" type="button" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 7.5V12l3 2"/></svg>Try again in 1:16</button>
+          <button class="btn btn--compact" type="button">Compact, 44 high</button>
+        </div>
+      </section>
+      <section>
+        <h3>Fields</h3>
+        <p>A label above, a hint below, the error next to the field it concerns. Focus shows as a gold ring.</p>
+        <div class="field"><label>Email<input class="input" type="text" placeholder="you@example.com" autocomplete="off"></label></div>
+        <div class="field"><label>Code<input class="input input--code" type="text" value="492113" inputmode="numeric" autocomplete="off"></label></div>
+        <div class="field"><label>Password<input class="input" type="text" value="kopi" aria-invalid="true" autocomplete="off"></label>
+          <p class="msg msg--error"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 8v4.5M12 16v.01"/></svg><span>Email or password is wrong.</span></p></div>
+        <div class="field"><label>Not available<input class="input" type="text" value="ani@example.com" disabled></label></div>
+        <label class="check"><input type="checkbox" checked><span>I have saved these codes</span></label>
+      </section>
+      <section>
+        <h3>States</h3>
+        <div class="bits">
+          <span class="badge badge--ok"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Signed in</span>
+          <span class="badge badge--bad"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 8v4.5M12 16v.01"/></svg>Blocked</span>
+          <span class="badge badge--warn">Not saved</span>
+          <span class="badge badge--plain">Not set up</span>
+        </div>
+        <div class="notice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 8v4.5M12 16v.01"/></svg><span><strong>For your information</strong>A plain notice says what is, without asking for anything.</span></div>
+        <div class="notice notice--warn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 8v4.5M12 16v.01"/></svg><span><strong>The config changed</strong>Gold asks for attention before going on.</span></div>
+        <div class="notice notice--bad"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M12 8v4.5M12 16v.01"/></svg><span><strong>Blocked after wrong passwords</strong>Red is for what stops a person, or can't be undone.</span></div>
+        <div class="notice notice--ok"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Saved</strong>Green says that something worked.</span></div>
+      </section>
+    </template>
+  </main>
+</body>
+</html>

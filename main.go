@@ -1,16 +1,15 @@
-// Shinkai UI: the login pages, a page for the signed-in person and a desk for the people who run it,
-// in one program with the Shinkai engine inside.
+// Shinkai Web: two programs in one, with the Shinkai engine inside.
 //
-//	shinkai-ui migrate                     install the tables
-//	shinkai-ui add budi@example.com        add a person; the password comes on stdin
-//	shinkai-ui serve                       answer on ADDR
+//	shinkai-web migrate                     install the tables
+//	shinkai-web add budi@example.com        add a person; the password comes on stdin
+//	shinkai-web admin                       the console: people and config. For the few who run the login
+//	shinkai-web showcase                    the ready pages and an example session. For everybody
 package main
 
 import (
 	"bufio"
 	"cmp"
 	"context"
-	_ "embed"
 	"encoding/base64"
 	"errors"
 	"fmt"
@@ -25,26 +24,26 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/moeghifar/libgo/pkg/xttp"
 	shinkai "github.com/moeghifar/shinkai/pkg"
 )
-
-//go:embed config/default.json
-var defaultConfig []byte
 
 func main() {
 	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stderr, nil)))
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if err := run(ctx, os.Args[1:]); err != nil {
-		slog.Error("shinkai-ui stopped", "error", err.Error())
+		slog.Error("shinkai-web stopped", "error", err.Error())
 		os.Exit(1)
 	}
 }
 
 func run(ctx context.Context, args []string) error {
 	switch {
-	case len(args) == 0, len(args) == 1 && args[0] == "serve":
-		return serve(ctx)
+	case len(args) == 1 && args[0] == "admin":
+		return admin(ctx)
+	case len(args) == 1 && args[0] == "showcase":
+		return show(ctx)
 	case len(args) == 1 && args[0] == "migrate":
 		pool, err := openDB(ctx)
 		if err != nil {
@@ -55,10 +54,10 @@ func run(ctx context.Context, args []string) error {
 	case len(args) == 2 && args[0] == "add":
 		return add(ctx, args[1], os.Stdin)
 	}
-	return errors.New("usage: shinkai-ui serve | migrate | add <email>")
+	return errors.New("usage: shinkai-web admin | showcase | migrate | add <email>")
 }
 
-// add is for the first person. Everybody after that can be added on the desk.
+// add is for the first person. Everybody after that can be added in the console.
 func add(ctx context.Context, email string, in io.Reader) error {
 	line, err := bufio.NewReader(io.LimitReader(in, 4096)).ReadString('\n')
 	if err != nil && !errors.Is(err, io.EOF) {
@@ -68,11 +67,19 @@ func add(ctx context.Context, email string, in io.Reader) error {
 	if password == "" {
 		return errors.New("send the password on stdin, one line")
 	}
-	sk, _, pool, err := engine(ctx)
+	key, file, pool, err := open(ctx)
 	if err != nil {
 		return err
 	}
 	defer pool.Close()
+	config, err := file.read()
+	if err != nil {
+		return err
+	}
+	sk, _, _, err := build(ctx, pool, key, config, nil)
+	if err != nil {
+		return err
+	}
 	id, err := sk.Account.Create(ctx, map[string]any{"email": email}, shinkai.WithPassword(password), shinkai.WithVerified("email"))
 	if err == nil {
 		fmt.Println(id)
@@ -80,35 +87,13 @@ func add(ctx context.Context, email string, in io.Reader) error {
 	return err
 }
 
-func engine(ctx context.Context) (*shinkai.Shinkai, *shinkai.Settings, *pgxpool.Pool, error) {
-	key, err := base64.StdEncoding.DecodeString(os.Getenv("SHINKAI_MASTER_KEY"))
+func open(ctx context.Context) (key []byte, file source, pool *pgxpool.Pool, err error) {
+	key, err = base64.StdEncoding.DecodeString(os.Getenv("SHINKAI_MASTER_KEY"))
 	if err != nil || len(key) != 32 {
-		return nil, nil, nil, errors.New("SHINKAI_MASTER_KEY must be 32 random bytes as base64: openssl rand -base64 32")
+		return nil, file, nil, errors.New("SHINKAI_MASTER_KEY must be 32 random bytes as base64: openssl rand -base64 32")
 	}
-	config := defaultConfig
-	if path := os.Getenv("SHINKAI_CONFIG"); path != "" {
-		if config, err = os.ReadFile(path); err != nil {
-			return nil, nil, nil, err
-		}
-	}
-	set, err := shinkai.ParseSettings(config)
-	if err != nil {
-		return nil, nil, nil, err
-	}
-	senders, err := shinkai.SendersFrom(set.Delivery, os.Getenv)
-	if err != nil {
-		return nil, nil, nil, fmt.Errorf("delivery: %w", err)
-	}
-	pool, err := openDB(ctx)
-	if err != nil {
-		return nil, nil, nil, err
-	}
-	sk, err := shinkai.New(ctx, shinkai.Config{Store: shinkai.PGX(pool), MasterKey: key, Settings: set, Senders: senders})
-	if err != nil {
-		pool.Close()
-		return nil, nil, nil, err
-	}
-	return sk, set, pool, nil
+	pool, err = openDB(ctx)
+	return key, source{os.Getenv("SHINKAI_CONFIG")}, pool, err
 }
 
 func openDB(ctx context.Context) (*pgxpool.Pool, error) {
@@ -145,30 +130,108 @@ func unprotected(c *pgconn.Config) string {
 	return ""
 }
 
-func serve(ctx context.Context) error {
-	sk, set, pool, err := engine(ctx)
+func admin(ctx context.Context) error {
+	key, file, pool, err := open(ctx)
 	if err != nil {
 		return err
 	}
 	defer pool.Close()
-	var operators []string
+	config, err := file.read()
+	if err != nil {
+		return err
+	}
+	adapt, err := adminSettings(config)
+	if err != nil {
+		return err
+	}
+	d := &desk{db: pool, key: key, file: file}
 	for _, o := range strings.Split(os.Getenv("OPERATORS"), ",") {
 		if o = strings.TrimSpace(o); o != "" {
-			operators = append(operators, o)
+			d.operators = append(d.operators, o)
 		}
 	}
-	api := newAPI(sk, &desk{sk: sk, db: pool, operators: operators}, set.ServiceName)
-	addr := cmp.Or(os.Getenv("ADDR"), "127.0.0.1:8080")
-	slog.Info("listening", "addr", addr, "operators", len(operators))
+	if d.gate, _, _, err = build(ctx, pool, key, adminConfig, adapt); err != nil {
+		return err
+	}
+	use := func(b []byte) error {
+		sk, set, warn, err := build(ctx, pool, key, b, nil)
+		if err != nil {
+			return err
+		}
+		for _, w := range warn {
+			slog.Warn("config", "warning", w)
+		}
+		d.people.Store(sk)
+		d.set.Store(set)
+		return nil
+	}
+	if err := use(config); err != nil {
+		return err
+	}
+	go file.watch(ctx, versionOf(config), func(b []byte) {
+		if err := use(b); err != nil {
+			slog.Error("the changed config is not used", "error", err.Error())
+		}
+	})
+	api := newAPI("admin", "Shinkai admin", d.gate, d.mount)
+	addr := cmp.Or(os.Getenv("ADDR"), "127.0.0.1:8081")
+	slog.Info("admin", "addr", addr, "operators", len(d.operators))
+	return serve(ctx, addr, api, d.gate)
+}
 
-	// Without the worker no code would be sent, so if one ends, both end.
+// show starts again inside this process with every good new config. Logins that are running go on: they live in the database.
+func show(ctx context.Context) error {
+	key, file, pool, err := open(ctx)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	config, err := file.read()
+	if err != nil {
+		return err
+	}
+	sk, set, _, err := build(ctx, pool, key, config, nil)
+	if err != nil {
+		return err
+	}
+	addr, limit := cmp.Or(os.Getenv("ADDR"), "127.0.0.1:8080"), &exampleLimit{}
+	for {
+		round, stop := context.WithCancel(ctx)
+		s := &showcase{sk: sk, set: set, db: pool, version: versionOf(config), limit: limit}
+		var next *shinkai.Shinkai
+		watching := make(chan struct{})
+		go func() {
+			defer close(watching)
+			file.watch(round, s.version, func(b []byte) {
+				fresh, set2, _, err := build(ctx, pool, key, b, nil)
+				if err != nil {
+					slog.Error("the changed config is not used", "error", err.Error())
+					return
+				}
+				next, set, config = fresh, set2, b
+				stop()
+			})
+		}()
+		slog.Info("showcase", "addr", addr, "config", s.version)
+		err := serve(round, addr, newAPI("showcase", set.ServiceName, sk, s.mount), sk)
+		stop()
+		<-watching
+		if err != nil || ctx.Err() != nil || next == nil {
+			return err
+		}
+		sk = next
+	}
+}
+
+// serve answers and sends messages until ctx ends. Without the worker no code would be sent, so if one ends, both end.
+func serve(ctx context.Context, addr string, api *xttp.API, sk *shinkai.Shinkai) error {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	worker := make(chan error, 1)
 	go func() { defer cancel(); worker <- sk.Run(ctx) }()
-	err = api.Run(ctx, addr)
+	err := api.Run(ctx, addr)
 	cancel()
-	if werr := <-worker; !errors.Is(werr, context.Canceled) {
+	if werr := <-worker; werr != nil && !errors.Is(werr, context.Canceled) {
 		err = errors.Join(err, werr)
 	}
 	return err

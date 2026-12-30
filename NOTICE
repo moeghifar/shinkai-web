@@ -1,9 +1,11 @@
-Shinkai UI
+Shinkai Web
 Copyright 2026 M Ghiyast Farisi
 
 This product contains:
 
-- QR Code Generator for JavaScript (web/qrcode.js), Copyright (c) 2009 Kazuhiko Arase, MIT License,
+- QR Code Generator for JavaScript (web/shared/qrcode.js), Copyright (c) 2009 Kazuhiko Arase, MIT License,
   https://github.com/kazuhikoarase/qrcode-generator
-- M PLUS 2 and M PLUS 1 Code (web/fonts), Copyright 2021 The M+ FONTS Project Authors, SIL Open Font License 1.1,
-  see web/fonts/OFL.txt
+- Instrument Sans (web/shared/fonts/instrument-sans-latin.woff2), Copyright 2022 The Instrument Sans Project Authors
+  (https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1, see web/shared/fonts/OFL.txt
+- JetBrains Mono (web/shared/fonts/jetbrains-mono-latin.woff2), Copyright 2020 The JetBrains Mono Project Authors
+  (https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1, see web/shared/fonts/OFL.txt

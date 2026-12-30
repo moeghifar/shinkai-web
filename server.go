@@ -3,7 +3,6 @@ package main
 import (
 	"embed"
 	"io/fs"
-	"log/slog"
 	"mime"
 	"path"
 	"strings"
@@ -21,10 +20,9 @@ var web embed.FS
 const csp = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; " +
 	"base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
 
-// pages are the addresses a person can open. Every other file is served under its own name.
-var pages = map[string]string{"/": "index.html", "/desk": "desk.html", "/design": "design.html"}
-
-func newAPI(sk *shinkai.Shinkai, d *desk, name string) *xttp.API {
+// newAPI serves the engine, the calls of one part (admin or showcase), and the files of that part and web/shared.
+// A page has its address without .html; index.html is "/".
+func newAPI(part, name string, sk *shinkai.Shinkai, mount func(fiber.Router)) *xttp.API {
 	off := false
 	api := xttp.New(xttp.Config{
 		Info:         xttp.Info{Title: name, Version: "1.0.0"},
@@ -35,39 +33,39 @@ func newAPI(sk *shinkai.Shinkai, d *desk, name string) *xttp.API {
 		AccessLog:    &off, // it would hold addresses of people
 	})
 	sk.Mount(api.Group("/v1"))
-	d.mount(api.App().Group("/api"))
-
-	serve := func(route, file string) {
-		b, err := web.ReadFile("web/" + file)
-		if err != nil {
-			panic(err)
-		}
-		kind := mime.TypeByExtension(path.Ext(file))
-		if path.Ext(file) == ".woff2" {
-			kind = "font/woff2" // not every machine knows it
-		}
-		api.App().Get(route, func(c fiber.Ctx) error {
-			c.Set(fiber.HeaderContentType, kind)
-			if strings.HasPrefix(file, "fonts/") {
-				c.Set(fiber.HeaderCacheControl, "public, max-age=604800")
-			} else {
-				c.Set(fiber.HeaderCacheControl, "no-cache")
-			}
-			return c.Send(b)
-		})
-	}
-	for route, file := range pages {
-		serve(route, file)
-	}
-	err := fs.WalkDir(web, "web", func(p string, e fs.DirEntry, err error) error {
-		if err == nil && !e.IsDir() && path.Ext(p) != ".html" {
-			serve(strings.TrimPrefix(p, "web"), strings.TrimPrefix(p, "web/"))
-		}
-		return err
+	mount(api.App().Group("/api"))
+	api.App().Get("/api/app", func(c fiber.Ctx) error { // the name on the sign-in page
+		c.Set(fiber.HeaderCacheControl, "no-store")
+		return c.JSON(fiber.Map{"name": name, "part": part})
 	})
-	if err != nil {
-		slog.Error("web files", "error", err.Error())
-		panic(err)
+
+	for _, dir := range []string{"web/" + part, "web/shared"} {
+		err := fs.WalkDir(web, dir, func(p string, e fs.DirEntry, err error) error {
+			if err != nil || e.IsDir() {
+				return err
+			}
+			b, err := web.ReadFile(p)
+			if err != nil {
+				return err
+			}
+			route := strings.TrimSuffix(strings.TrimPrefix(p, dir), ".html")
+			if route == "/index" {
+				route = "/"
+			}
+			kind, cache := mime.TypeByExtension(path.Ext(p)), "no-cache"
+			if path.Ext(p) == ".woff2" {
+				kind, cache = "font/woff2", "public, max-age=604800" // not every machine knows the type
+			}
+			api.App().Get(route, func(c fiber.Ctx) error {
+				c.Set(fiber.HeaderContentType, kind)
+				c.Set(fiber.HeaderCacheControl, cache)
+				return c.Send(b)
+			})
+			return nil
+		})
+		if err != nil {
+			panic(err) // the files are part of the program
+		}
 	}
 	return api
 }

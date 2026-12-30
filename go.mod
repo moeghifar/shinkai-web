@@ -1,4 +1,4 @@
-module github.com/moeghifar/shinkai-ui
+module github.com/moeghifar/shinkai-web
 
 go 1.27.5
 

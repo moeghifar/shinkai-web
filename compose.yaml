@@ -1,10 +1,10 @@
-# The whole system on your own machine: database, engine and pages. Not for the internet: one database user, no TLS.
-name: shinkai-ui
+# The whole system on your own machine: database, console and showcase. Not for the internet: one database user, no TLS.
+name: shinkai-web
 
 x-ui: &ui
   build: .
-  image: shinkai-ui:local
-  environment:
+  image: shinkai-web:local
+  environment: &env
     DB_DSN: postgres://postgres:local-only@db:5432/shinkai?sslmode=disable
     SHINKAI_DB_INSECURE: "true" # the network below never leaves this machine
     SHINKAI_MASTER_KEY: ${SHINKAI_MASTER_KEY:?make one with openssl rand -base64 32 and keep it, see README.md}
@@ -20,6 +20,7 @@ services:
       POSTGRES_PASSWORD: local-only # the port is not published
       POSTGRES_DB: shinkai
     volumes: ["db:/var/lib/postgresql"]
+    configs: [{ source: databases, target: /docker-entrypoint-initdb.d/showcase.sql }]
     healthcheck:
       test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "shinkai"]
       interval: 2s
@@ -30,11 +31,39 @@ services:
     command: ["migrate"]
     depends_on: { db: { condition: service_healthy } }
 
-  ui:
+  migrate-showcase:
     <<: *ui
-    ports: ["127.0.0.1:8080:8080"]
+    environment: &showcase
+      <<: *env
+      DB_DSN: postgres://postgres:local-only@db:5432/showcase?sslmode=disable
+      OPERATORS: ""
+    command: ["migrate"]
+    depends_on: { db: { condition: service_healthy } }
+
+  # The console: people and config. Never publish this port to the internet without a proxy with https in front.
+  admin:
+    <<: *ui
+    command: ["admin"]
+    ports: ["127.0.0.1:8081:8080"]
+    volumes: ["config:/config"]
     stop_grace_period: 40s
     depends_on: { migrate: { condition: service_completed_successfully } }
 
+  # The ready pages and the example session. It uses the config saved in the console within a second or two, but has a
+  # database of its own: everybody who opens it can add example people.
+  showcase:
+    <<: *ui
+    environment: *showcase
+    command: ["showcase"]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["config:/config:ro"]
+    stop_grace_period: 40s
+    depends_on: { migrate-showcase: { condition: service_completed_successfully } }
+
 volumes:
   db:
+  config:
+
+configs:
+  databases:
+    content: "CREATE DATABASE showcase;"
