@@ -74,7 +74,7 @@ Everybody who opens it can make example people, at most 20 a minute and 5,000 in
 |---|---|---|
 | `DB_DSN` | needed | PostgreSQL. Another machine needs `sslmode=verify-full` |
 | `SHINKAI_MASTER_KEY` | needed | 32 random bytes as base64. If you lose it, all logins are lost |
-| `SHINKAI_CONFIG` | built in, read-only | the engine's JSON file, see its [configuration](https://github.com/moeghifar/shinkai/tree/feat/login-initialization/.docs/architecture/configuration.md). To change it in the console, its folder must be writable |
+| `SHINKAI_CONFIG` | built in, read-only | the engine's JSON file, see its [configuration](https://github.com/moeghifar/shinkai/tree/main/.docs/architecture/configuration.md). To change it in the console, its folder must be writable |
 | `OPERATORS` | nobody | admin only: emails, separated by commas |
 | `PUBLIC_ORIGIN` | from the request | admin only: `https://admin.example.com` behind a proxy. For the showcase, set `public_origin` in the JSON file |
 | `ADDR` | admin `127.0.0.1:8081`, showcase `127.0.0.1:8080` | where it listens |
@@ -110,6 +110,8 @@ PLAYWRIGHT=/path/to/playwright-core CHROME=/path/to/chrome test/run.sh
 ```
 
 The second one starts a throwaway database and mail server, and goes through both parts in Chromium.
+
+What was tested, call by call, with the id of the video that shows it: [docs/e2e.md](docs/e2e.md). To film it again, run the second line with `TOUR=/some/folder` in front (needs `ffmpeg`).
 
 ## Licence
 
