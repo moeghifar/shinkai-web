@@ -1,6 +1,6 @@
 # Frontend guide: safe and easy
 
-For whoever builds the login page or the app. Which call comes when is in [Using the API](https://github.com/moeghifar/shinkai/tree/feat/login-initialization/.docs/usage.md); this page is about putting it into a real frontend.
+For whoever builds the login page or the app. Which call comes when is in [Using the API](https://github.com/moeghifar/shinkai/tree/main/.docs/usage.md); this page is about putting it into a real frontend.
 
 - [Web in 4 steps](#web-in-4-steps)
 - [Rules that keep it safe](#rules-that-keep-it-safe)
@@ -187,7 +187,7 @@ The calls are the same, with these differences:
 - **The signature** must be 64 bytes (`r` and `s`, 32 bytes each). Android and `SecKeyCreateSignature` on iOS give DER, about 70 bytes: convert it. In CryptoKit use `rawRepresentation`.
 - **The public key** must be 65 bytes and start with `0x04`. In CryptoKit that is `x963Representation`. Android gives X.509: take the point out of it.
 
-Both are sent as base64url without `=`: 86 and 87 characters. [examples/client](https://github.com/moeghifar/shinkai/tree/feat/login-initialization/examples/client) does all calls in Go and is good to compare with.
+Both are sent as base64url without `=`: 86 and 87 characters. [examples/client](https://github.com/moeghifar/shinkai/tree/main/examples/client) does all calls in Go and is good to compare with.
 
 ## When it doesn't work
 

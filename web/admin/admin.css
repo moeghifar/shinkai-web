@@ -39,7 +39,6 @@
 
 .person { margin-top: 28px; }
 .person__head { padding: 24px 28px 20px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
-.person__avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sunken); border: 1px solid var(--line-strong); font-weight: 650; font-size: 18px; }
 .person__head h2 { min-width: 0; font-size: 22px; line-height: 28px; font-weight: 650; letter-spacing: -0.015em; overflow-wrap: anywhere; }
 .person__badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .person__block { margin: 0 28px; display: grid; gap: 12px; }
@@ -84,7 +83,7 @@
 #top { margin-top: 20px; }
 #top .notice ul { margin-top: 4px; padding-left: 18px; }
 
-.config { margin-top: 24px; display: grid; grid-template-columns: 216px minmax(0, 760px); gap: 40px; align-items: start; }
+.config { margin-top: 24px; display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 40px; align-items: start; }
 .toc { position: sticky; top: 16px; }
 .toc ul { list-style: none; display: grid; gap: 2px; }
 .toc a { min-height: 36px; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink-2); font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; border-radius: 8px; }
@@ -122,8 +121,9 @@
 .seg label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
 .seg label:has(input:disabled) { cursor: not-allowed; color: var(--ink-2); }
 
-.ways { margin-top: 4px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: start; }
-.way { padding: 4px 14px 12px; border: 1px solid var(--line-strong); border-radius: 12px; display: grid; gap: 2px; }
+/* rows with a line between them, not boxes inside the box */
+.ways { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 32px; align-items: start; border-top: 1px solid var(--line); }
+.way { padding: 4px 0 12px; display: grid; gap: 2px; }
 .way .check { font-size: 15px; font-weight: 600; padding-block: 12px 4px; min-height: 40px; }
 .way__steps { padding-left: 30px; color: var(--ink-2); font-size: 13.5px; line-height: 19px; }
 .way__second { margin-top: 8px; padding-left: 30px; display: grid; gap: 6px; }
@@ -213,3 +213,8 @@ body:has(.pending:not([hidden])) .page { padding-bottom: 120px; }
   .seg label { padding: 0 8px; font-size: 13px; }
   .pending .btn--quiet .icon { display: none; }
 }
+
+.has { display: inline-flex; align-items: center; gap: 6px; }
+.has .icon { width: 16px; height: 16px; color: var(--green); stroke-width: 2; }
+body:has(#review-dialog[open]) .pending { visibility: hidden; } /* one Save on the screen, not two gold buttons */
+@media (max-width: 560px) { .state__log { display: none; } }

@@ -20,21 +20,16 @@
       <a href="/pages">Every page</a>
       <a href="/design">Design</a>
     </nav>
+    <a class="bar__out" href="https://github.com/moeghifar/shinkai-web">GitHub</a>
   </div></header>
   <main class="page sc-start" id="main">
     <h1>The sign-in pages of Shinkai, working</h1>
     <p class="sc-lede">Shinkai is an open-source login engine for Go. Its server decides every next step of a sign-in and the page only follows, so a step can't be skipped from the browser. Here the ready pages run against a real engine.</p>
 
-    <div class="sc-ways">
-      <a class="sc-way sc-way--main" href="/session">
-        <strong>Run an example session <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-5.5-5.5M19 12l-5.5 5.5"/></svg></strong>
-        <span>Sign in as a made-up person and watch every call to the server as it happens. Then try to skip a step.</span>
-      </a>
-      <a class="sc-way" href="/pages">
-        <strong>See every page <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-5.5-5.5M19 12l-5.5 5.5"/></svg></strong>
-        <span>Each state the engine can ask for, in light and dark, at desk and phone size.</span>
-      </a>
-    </div>
+    <p class="sc-go">
+      <a class="btn btn--primary" href="/session">Run an example session</a>
+      <span>Sign in as a made-up person, watch every call to the server, then try to skip a step. Or <a href="/pages">see every page</a> the engine can ask for.</span>
+    </p>
 
     <section class="sc-now" aria-labelledby="now">
       <h2 id="now">What this showcase is set to</h2>

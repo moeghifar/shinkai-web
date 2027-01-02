@@ -20,18 +20,23 @@ until docker exec shinkai-web-test pg_isready -qh 127.0.0.1 -U postgres; do slee
 SHINKAI_MASTER_KEY=$(openssl rand -base64 32)
 export SHINKAI_MASTER_KEY OPERATORS=budi@example.com SSL_CERT_FILE="$tmp/cert.pem" SMTP_USER=x SMTP_PASSWORD=local-only
 
-start() { # name part port config
+start() { # name part port config [name of the part whose config file it shares]
   docker exec shinkai-web-test psql -qU postgres -c "create database $1"
-  mkdir "$tmp/$1"; cp "$4" "$tmp/$1/shinkai.json" # the console changes it
-  export DB_DSN="postgres://postgres:test@127.0.0.1:55499/$1?sslmode=disable" ADDR="127.0.0.1:$3" SHINKAI_CONFIG="$tmp/$1/shinkai.json"
+  [ -n "${5:-}" ] || { mkdir "$tmp/$1"; cp "$4" "$tmp/$1/shinkai.json"; } # the console changes it
+  export DB_DSN="postgres://postgres:test@127.0.0.1:55499/$1?sslmode=disable" ADDR="127.0.0.1:$3" SHINKAI_CONFIG="$tmp/${5:-$1}/shinkai.json"
   "$tmp/ui" migrate 2>"$tmp/setup" || { cat "$tmp/setup"; exit 1; }
   echo 'kopi hitam tanpa gula' | "$tmp/ui" add budi@example.com >/dev/null 2>"$tmp/setup" || { cat "$tmp/setup"; exit 1; }
   "$tmp/ui" "$2" >"$tmp/$1.log" 2>&1 & pids="$pids $!"
   until curl -fs -o /dev/null "http://localhost:$3/signin"; do sleep 0.2; done
 }
 start admin admin 8097 config/default.json
-start showcase showcase 8099 config/default.json
+start showcase showcase 8099 config/default.json ${TOUR:+admin} # in the tour the showcase follows the console
 start steps showcase 8098 test/steps.json
+
+if [ -n "${TOUR:-}" ]; then # the recorded tour instead of the tests: one video per scenario and results.json in the folder $TOUR. Needs ffmpeg
+  ADMIN=http://localhost:8097 SHOW=http://localhost:8099 CODES=http://localhost:8098 MAIL=http://127.0.0.1:55496 OUT="$TOUR" node test/tour.mjs
+  exit $?
+fi
 
 URL=http://localhost:8097 node test/admin.mjs & one=$!
 URL=http://localhost:8099 node test/showcase.mjs & two=$!

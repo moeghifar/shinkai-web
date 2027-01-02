@@ -1,3 +1,4 @@
 .env
 /shinkai-web
 .specify
+docs/e2e/

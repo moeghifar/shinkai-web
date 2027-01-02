@@ -7,7 +7,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.14.1
 	github.com/moeghifar/libgo v0.6.5
-	github.com/moeghifar/shinkai v0.0.0-20261230130934-91830c294fec
+	github.com/moeghifar/shinkai v0.0.0-20270102111914-fb13f0b1507a
 )
 
 require (

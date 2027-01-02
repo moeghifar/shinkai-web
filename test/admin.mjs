@@ -109,6 +109,7 @@ try {
 
   // the operator removes Ani's authenticator: asked first, Cancel has the focus, and Ani is signed out
   await budi.click('#find-button'); await budi.waitForSelector('[data-action=reset-mfa]');
+  await said(budi, '#overview', /2\s*signed in/); // Ani signed in after this page was loaded: finding her brings the counts up to date
   await shot(budi, 'people-person');
   await budi.click('[data-action=reset-mfa]');
   assert.equal(await budi.evaluate(() => document.activeElement.value), 'no');
@@ -240,7 +241,7 @@ try {
       if (path === '/config') { await budi.click('#review-back'); await budi.click('#undo-all'); }
     }
   }
-  assert.ok(await budi.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "Instrument Sans"'); }));
+  assert.ok(await budi.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "Atkinson Hyperlegible Next"'); }));
   assert.deepEqual(problems, []);
   console.log('admin ok');
 } catch (e) {

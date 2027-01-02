@@ -50,12 +50,12 @@ Contrast, calculated with the WCAG 2 formula. Text needs 4.5, large text and sha
 
 | Role | Typeface | Size / line | Weight |
 |---|---|---|---|
-| title | Instrument Sans | 28 / 34 px | 650 |
-| heading | Instrument Sans | 19 / 26 | 650 |
-| text, button | Instrument Sans | 15 / 22, button 15 / 20 | 400, 600 |
-| label | Instrument Sans | 14 / 20 | 550 |
-| hint | Instrument Sans | 13 / 18 | 400 |
-| codes, keys, paths | JetBrains Mono | as the text beside it | 400 |
+| title | Atkinson Hyperlegible Next | 28 / 34 px | 650 |
+| heading | Atkinson Hyperlegible Next | 19 / 26 | 650 |
+| text, button | Atkinson Hyperlegible Next | 15 / 22, button 15 / 20 | 400, 600 |
+| label | Atkinson Hyperlegible Next | 14 / 20 | 550 |
+| hint | Atkinson Hyperlegible Next | 13 / 18 | 400 |
+| codes, keys, paths | Atkinson Hyperlegible Mono | as the text beside it | 400 |
 
 Both are free under the SIL Open Font License. Host the files yourself: a login page loads nothing from others.
 
@@ -97,8 +97,8 @@ Both are free under the SIL Open Font License. Host the files yourself: a login 
   --red:        light-dark(#B3261E, #FF9B8C);
   --green:      light-dark(#17603C, #86D6A6);
 
-  --sans: "Instrument Sans", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
 }
 ```
 
