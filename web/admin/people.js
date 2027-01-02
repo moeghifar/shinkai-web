@@ -29,6 +29,7 @@ function show(p, name, said) {
   email = name;
   const who = first(name), Who = cap(who), wrong = tries[p.blocked_by] ?? 'wrong tries';
   $('person-name').textContent = name;
+  $('person-avatar').textContent = name[0].toUpperCase();
   fill($('person-badges'), 
     p.blocked_until ? badge('bad', 'Blocked', 'lock') : false,
     p.status !== 'active' ? badge('warn', p.status) : false,
@@ -173,13 +174,14 @@ async function overview() {
   let o = {};
   try { o = await call('/api/admin/overview'); } catch { /* the page works without the counts */ }
   const n = (v) => typeof v === 'number';
-  const item = (value, label, dot) => h('div', {}, dot && h('span', { class: `dot dot--${dot}` }), h('dd', { class: dot === 'bad' ? 'is-bad' : '', text: String(value) }), h('dt', { text: label }));
+  const tile = (name, kind) => h('span', { class: `tile tile--${kind || 'gold'}` }, icon(name));
+  const item = (value, label, iconName, kind) => h('div', {}, tile(iconName, kind), h('dd', { class: kind === 'bad' ? 'is-bad' : '', text: String(value) }), h('dt', { text: label }));
   const mail = [n(o.mail_waiting) && h('span', {}, h('b', { text: String(o.mail_waiting) }), ' waiting'), n(o.mail_failed) && h('span', { class: o.mail_failed ? 'is-bad' : '' }, h('b', { text: String(o.mail_failed) }), ' failed')].filter(Boolean);
   fill($('overview'), ...[
-    n(o.accounts) && item(o.accounts, o.accounts === 1 ? 'account' : 'accounts'),
-    n(o.blocked) && item(o.blocked, 'blocked now', o.blocked ? 'bad' : ''),
-    n(o.signed_in) && item(o.signed_in, 'signed in', o.signed_in ? 'ok' : ''),
-    mail.length && h('div', { class: 'is-lead' }, o.mail_failed ? h('span', { class: 'dot dot--bad' }) : false, h('dt', { text: 'Messages' }), h('dd', {}, mail[0], mail[1] && ', ', mail[1])),
+    n(o.accounts) && item(o.accounts, o.accounts === 1 ? 'account' : 'accounts', 'users'),
+    n(o.blocked) && item(o.blocked, 'blocked now', 'lock', o.blocked ? 'bad' : 'plain'),
+    n(o.signed_in) && item(o.signed_in, 'signed in', 'device', o.signed_in ? 'ok' : 'plain'),
+    mail.length && h('div', { class: 'is-lead' }, tile('mail', o.mail_failed ? 'bad' : 'plain'), h('dt', { text: 'Messages' }), h('dd', {}, mail[0], mail[1] && ', ', mail[1])),
   ].filter(Boolean));
   $('state').hidden = false;
 }

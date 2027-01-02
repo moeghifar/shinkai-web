@@ -9,13 +9,15 @@
 
 .si {
   width: 100%; max-width: 440px;
-  border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 22px; background: var(--surface);
   box-shadow: var(--shadow-card), inset 0 1px 0 var(--top-light);
   overflow: hidden;
 }
 .si__panel { padding: 32px 40px 12px; }
 .si__noscript { padding: 32px 40px; }
-.si .steps { min-height: 24px; white-space: nowrap; }
+.si .steps { min-height: 26px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--sunken); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.si .steps:empty { display: none; }
+.si .steps:has(.badge) { padding: 0; border: 0; background: none; }
 .si .app { min-width: 0; }
 .si .app:has(> span:last-child:empty) { visibility: hidden; } /* the name isn't known yet */
 .si .app > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -24,7 +26,7 @@
 .si__tile--mark svg { width: 32px; height: 32px; }
 
 .si__head { margin-top: 28px; }
-.si__title { font-weight: 650; font-size: 28px; line-height: 34px; letter-spacing: -0.022em; text-wrap: balance; }
+.si__title { font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.026em; text-wrap: balance; }
 .si__sub { margin-top: 4px; min-height: 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; color: var(--ink-2); text-wrap: pretty; }
 .si__sub:has(strong) { flex-wrap: nowrap; white-space: nowrap; }
 .si__sub strong { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 600; }
@@ -115,4 +117,34 @@
   .si__title { font-size: 22px; }
   .si__setup > .si__open, .si__key > .btn { font-size: 14px; line-height: 18px; white-space: normal; text-align: center; }
   .si__codes { padding-inline: 10px; font-size: 12px; }
+}
+
+/* ---------- the whole page, with room: a dark side that says what protects the sign-in ---------- */
+
+.si-side { display: none; }
+@media (min-width: 1024px) {
+  .si-split { grid-template-columns: minmax(420px, 42%) minmax(0, 1fr); }
+  .si-split .si-stage { background: var(--surface); padding-top: clamp(24px, 16dvh, 168px); }
+  .si-split .si { max-width: 424px; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+  .si-split .si__panel { padding: 0 0 12px; }
+  .si-split .si__quiet { padding: 0 0 22px; }
+  .si-side {
+    position: relative; overflow: hidden; padding: 40px 48px; display: grid; grid-template-rows: auto 1fr auto; gap: 24px;
+    background: #17130C linear-gradient(158deg, rgb(255 185 46 / 0.16), rgb(255 185 46 / 0) 46%); color: var(--ink);
+  }
+  .si-side::before { content: ""; position: absolute; inset: 0; background: radial-gradient(rgb(251 244 228 / 0.09) 1px, transparent 1.5px) 0 0 / 28px 28px; mask-image: linear-gradient(200deg, #000, transparent 62%); pointer-events: none; }
+  .si-side > * { position: relative; }
+  .si-side__art { position: absolute; right: -150px; bottom: -130px; width: 560px; height: 560px; fill: rgb(251 244 228 / 0.05); pointer-events: none; }
+  .si-side__art circle { fill: rgb(255 185 46 / 0.22); }
+  .si-side__brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .si-side__brand svg { width: 38px; height: 38px; }
+  .si-side__say { align-self: center; max-width: 440px; }
+  .si-side__say h2 { font-weight: 700; font-size: clamp(32px, 3.1vw, 44px); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+  .si-side__say > p { margin-top: 16px; color: var(--ink-2); font-size: 17px; line-height: 26px; text-wrap: pretty; }
+  .si-side__say ul { list-style: none; margin-top: 36px; display: grid; gap: 18px; }
+  .si-side__say li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; color: var(--ink-2); font-size: 15px; line-height: 22px; }
+  .si-side__say li .icon { width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: rgb(255 185 46 / 0.14); color: var(--gold); stroke-width: 2.2; box-shadow: inset 0 0 0 1px rgb(255 185 46 / 0.28); }
+  .si-side__say strong { display: block; color: var(--ink); font-weight: 650; }
+  .si-side__foot { color: var(--ink-2); font-size: 13.5px; line-height: 20px; }
+  .si-side__foot a { color: var(--ink); font-weight: 600; }
 }

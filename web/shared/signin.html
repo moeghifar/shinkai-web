@@ -11,10 +11,26 @@
   <script src="/signin.js" type="module"></script>
 </head>
 <body>
-  <div class="si-page"><div class="si-stage">
-    <main data-signin>
-      <noscript><p class="si__noscript">This page needs JavaScript: your browser signs the sign-in with its own key.</p></noscript>
-    </main>
-  </div></div>
+  <div class="si-page si-split">
+    <aside class="si-side dark" aria-label="How this sign-in is protected">
+      <svg class="si-side__art" viewBox="0 0 256 256" aria-hidden="true"><path d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle cx="128" cy="128" r="30"/></svg>
+      <p class="si-side__brand"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="mark__blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle class="mark__core" cx="128" cy="128" r="30"/></svg>Shinkai</p>
+      <div class="si-side__say">
+        <h2>Every step is decided by the server.</h2>
+        <p>This page only shows what the server asks for next, so no step can be skipped from a browser.</p>
+        <ul>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg><span><strong>Signed by this browser.</strong> Every request carries a signature of a key that never leaves it.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg><span><strong>A session scripts can't read.</strong> It lives in a cookie, not in the page.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg><span><strong>Guessing is slowed down.</strong> Wrong tries make the next one wait.</span></li>
+        </ul>
+      </div>
+      <p class="si-side__foot">An open-source login engine for Go. <a href="https://github.com/moeghifar/shinkai">Read the docs</a></p>
+    </aside>
+    <div class="si-stage">
+      <main data-signin>
+        <noscript><p class="si__noscript">This page needs JavaScript: your browser signs the sign-in with its own key.</p></noscript>
+      </main>
+    </div>
+  </div>
 </body>
 </html>

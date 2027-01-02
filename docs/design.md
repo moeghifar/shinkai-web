@@ -66,14 +66,15 @@ Both are free under the SIL Open Font License. Host the files yourself: a login 
 ## Space, corners, depth, movement
 
 - **Space** in steps of 4. Little inside a group, much between groups.
-- **Corners:** 10 px on inputs and buttons, more on panels.
-- **Depth:** a panel lies on the page with a thin border and one soft shadow. Nothing else floats.
+- **Corners:** 10 px on inputs and buttons, 18 px and more on panels, round on badges and avatars.
+- **Depth:** a panel lies on the page with a thin border and a soft shadow in three layers. The gold button has a soft shadow in its own colour. Nothing else floats.
+- **The dark side:** the side of the console, the side of the sign-in page and the head of the showcase are dark (`#17130C`) in light and in dark mode, with the logo large and faint in a corner. Inside them the dark colours of the table above apply.
 - **Touch targets** at least 44 px high.
 - **Movement** only answers an action, and is off for people who ask for less.
 
 ## Rules for pages
 
-- **The name of the app leads.** Shinkai is named once, small, at the foot.
+- **The name of the app leads** in the form. Shinkai is named small at its foot, and with room (1024 px and wider) on a dark side beside the form that says what protects the sign-in.
 - **Say who and where:** the email with "Not you?", and which step this is. Show a total only if it is known.
 - **Nothing jumps.** The title and the first field stay in the same place in every step.
 - **Errors stand at their field**, and waiting is visible on the button that was pressed.
