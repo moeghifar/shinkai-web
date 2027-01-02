@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>People · Shinkai admin</title>
+  <title>Dashboard · Shinkai admin</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/admin.css">
-  <script src="/people.js" type="module"></script>
+  <script src="/dashboard.js" type="module"></script>
 </head>
 <body class="console">
-  <svg class="sprite" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M9 6.5h10.5M9 12h10.5M9 17.5h10.5M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4M12 17v.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16v.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 6L4.5 9.5 8 13"/><path d="M5 9.5h9a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8H18"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 5.200a3.5 3.5 0 0 1 0 6.6M18.5 14.6c1.6.9 2.700 2.6 3 4.9"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-device" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8.5 19.5h7M12 16v3.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.300-2.800 7.6-7 9-4.200-1.400-7-4.700-7-9V6z"/><path d="M9 12l2.2 2.200L15.2 10"/></symbol></svg>
+  <svg class="sprite" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M9 6.5h10.5M9 12h10.5M9 17.5h10.5M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4M12 17v.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16v.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 6L4.5 9.5 8 13"/><path d="M5 9.5h9a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8H18"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 5.200a3.5 3.5 0 0 1 0 6.6M18.5 14.6c1.6.9 2.700 2.6 3 4.9"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-device" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8.5 19.5h7M12 16v3.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.300-2.800 7.6-7 9-4.200-1.400-7-4.700-7-9V6z"/><path d="M9 12l2.2 2.200L15.2 10"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15M7.5 16V11M12 16V6.5M16.5 16v-7"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19.5 4.5V8H16"/></symbol></svg>
   <header class="bar dark">
     <svg class="bar__art" viewBox="0 0 256 256" aria-hidden="true"><path d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/></svg>
     <div class="bar__in">
       <a class="brand" href="/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="mark__blades" d="M243.0 81.5Q203.0 50.3 169.5 34.8A102 102 0 0 0 32.2 162.9L62.4 134.9A66 66 0 0 1 159.0 69.7Q191.0 85.5 243.0 81.5ZM13.0 174.5Q53.0 205.7 86.5 221.2A102 102 0 0 0 223.8 93.1L193.6 121.1A66 66 0 0 1 97.0 186.3Q65.0 170.5 13.0 174.5Z"/><circle class="mark__core" cx="128" cy="128" r="30"/></svg>Shinkai <span>Admin</span></a>
       <span class="bar__app" id="service" hidden></span>
       <nav class="nav" aria-label="Areas">
-        <a href="/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>People</a>
+        <a href="/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Dashboard</a>
+        <a href="/people"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>People</a>
         <a href="/config"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Config</a>
       </nav>
       <p class="bar__log"><svg class="icon" aria-hidden="true"><use href="#i-log"/></svg>Every action is written to the log, with ids and never with an address.</p>
@@ -39,72 +40,45 @@
   </main>
   <main class="page" id="work" hidden>
     <div class="pagehead">
-      <div><h1>People</h1><p>Find one person, see what is true about the account, and help.</p></div>
-      <button class="btn add" id="add-open" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add a person</button>
+      <div><h1>Dashboard</h1><p id="as-of">The login in numbers.</p></div>
+      <button class="btn" id="refresh" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Count again</button>
     </div>
-    <div class="state" id="state" hidden><dl class="state__list" id="overview" aria-label="System state"></dl></div>
-    <div class="card find">
-      <form class="find__form" id="find" method="post" role="search">
-        <label for="who">Find a person by email address</label>
-        <span class="input-wrap">
-          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <input class="input input--lead" id="who" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="who-hint who-problem" required>
-        </span>
-        <button class="btn btn--ink" id="find-button">Find</button>
-        <p class="msg msg--error find__hint" id="who-problem" role="alert" hidden></p>
-        <p class="find__hint" id="who-hint">Full address only. Addresses are stored encrypted, so there is no list to browse.</p>
-      </form>
-    </div>
-    <div class="notice notice--ok added" id="added" role="status" tabindex="-1" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><p id="added-text"></p></div>
+    <p class="msg msg--error dash__problem" id="problem" role="alert" hidden></p>
+    <div class="state"><dl class="state__list" id="kpis" aria-label="The login now"></dl></div>
 
-    <article class="card person" id="person" aria-labelledby="person-name" hidden>
-      <header class="person__head">
-        <span class="avatar person__avatar" id="person-avatar" aria-hidden="true"></span>
-        <h2 id="person-name" tabindex="-1"></h2>
-        <span id="person-badges" class="person__badges"></span>
+    <div class="dash">
+      <section class="card chart" aria-labelledby="c-new">
+        <header><h2 id="c-new">New accounts</h2><p>Each day of the last 30 days.</p></header>
+        <div id="chart-new"></div>
+      </section>
+      <section class="card chart" aria-labelledby="c-signins">
+        <header><h2 id="c-signins">Last sign-ins</h2><p>Each known device counts once, on the day it last signed in. 14 days.</p></header>
+        <div id="chart-signins"></div>
+      </section>
+      <section class="card split" aria-labelledby="c-status"><h2 id="c-status">Accounts</h2><dl id="split-status"></dl></section>
+      <section class="card split" aria-labelledby="c-methods"><h2 id="c-methods">What protects them</h2><dl id="split-methods"></dl></section>
+      <section class="card split" aria-labelledby="c-sessions"><h2 id="c-sessions">Sessions now</h2><dl id="split-sessions"></dl></section>
+      <section class="card split" aria-labelledby="c-messages"><h2 id="c-messages">Codes and mails</h2><dl id="split-messages"></dl></section>
+      <section class="card split" aria-labelledby="c-waits"><h2 id="c-waits">Slowed down now</h2><dl id="split-waits"></dl></section>
+    </div>
+
+    <section class="card activity" aria-labelledby="c-activity">
+      <header>
+        <div><h2 id="c-activity">Activity</h2><p id="activity-note"></p></div>
+        <div class="seg" role="group" aria-label="Whose events">
+          <label><input type="radio" name="by" value="" checked>All</label>
+          <label><input type="radio" name="by" value="person">People</label>
+          <label><input type="radio" name="by" value="operator">Operators</label>
+        </div>
       </header>
-      <div class="person__block" id="block"></div>
-      <div class="facts">
-        <section aria-labelledby="f-activity"><h3 id="f-activity">Activity</h3><dl class="rows" id="activity"></dl></section>
-        <section aria-labelledby="f-methods"><h3 id="f-methods">Sign-in methods</h3><dl class="rows" id="methods"></dl></section>
+      <div class="activity__scroll">
+        <table>
+          <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Way</th><th scope="col">Result</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
       </div>
-      <div class="actions" id="actions"></div>
-    </article>
-
-    <section class="card empty" id="empty">
-      <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-      <div>
-        <h2>On a call with somebody who can't sign in?</h2>
-        <ol>
-          <li>Ask for the email address and find the person above.</li>
-          <li>A red notice means the account is blocked after 10 or more wrong tries. Unlock it when you are sure who is calling.</li>
-          <li>No notice, but still "wait"? After a few quick wrong tries the engine slows down one connection for about a minute. That passes by itself and can't be ended here: ask the person to wait a minute, then try once, slowly.</li>
-        </ol>
-      </div>
+      <p class="activity__none" id="events-none" hidden>Nothing has happened since this server started.</p>
     </section>
   </main>
-
-  <dialog class="dialog" id="sure" aria-labelledby="sure-title" aria-describedby="sure-text">
-    <form method="dialog">
-      <h2 id="sure-title"></h2>
-      <p><strong class="dialog__who" id="sure-who"></strong></p>
-      <p id="sure-text"></p>
-      <div class="dialog__buttons"><button class="btn" value="no" autofocus>Cancel</button><button class="btn btn--danger-solid" value="yes" id="sure-yes"></button></div>
-    </form>
-  </dialog>
-
-  <dialog class="dialog" id="add" aria-labelledby="add-title">
-    <form id="add-form" method="post" class="stack">
-      <h2 id="add-title">Add a person</h2>
-      <div class="field"><label for="email">Email</label>
-        <input class="input" id="email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required></div>
-      <div class="field"><label for="new-password">Password</label>
-        <input class="input" id="new-password" type="password" autocomplete="new-password" maxlength="256" aria-describedby="password-hint add-problem" required>
-        <p class="msg" id="password-hint"></p></div>
-      <label class="check"><input id="proven" type="checkbox" required>I have checked that this email belongs to the person</label>
-      <p class="msg msg--error" id="add-problem" role="alert" hidden></p>
-      <div class="dialog__buttons"><button class="btn" type="button" id="add-cancel">Cancel</button><button class="btn btn--ink" id="add-button">Add person</button></div>
-    </form>
-  </dialog>
 </body>
 </html>

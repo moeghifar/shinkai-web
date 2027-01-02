@@ -35,6 +35,7 @@ func (d *desk) mount(r fiber.Router) {
 	r.Get("/me", d.gate.RequireSession(), d.me)
 	staff := r.Group("/admin", d.gate.RequireSession(shinkai.WithAAL(2)), d.operator)
 	staff.Get("/overview", d.overview)
+	staff.Get("/dashboard", d.dashboard)
 	staff.Get("/config", d.config)
 	staff.Post("/config", d.changeConfig)
 	staff.Post("/people/find", d.find) // POST: an address belongs in no URL and no log

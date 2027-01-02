@@ -42,6 +42,8 @@ Both parts on the same host name share one place for the cookie. Signing in to o
   <img src="docs/people-light.png" alt="The console: a blocked person, the reason, and the button that unlocks">
 </picture>
 
+**Dashboard.** The login in numbers, counted from the database: accounts, people signed in today and now, blocks, new accounts and last sign-ins by day, what protects the accounts, sessions, codes and mails. Below it the activity: every step of a sign-in and every action of an operator on this server, with ids and never an address. The activity is kept in memory, so it starts empty after a restart and doesn't see other servers; the stored log comes with the engine's events.
+
 **People.** Find a person by the full email address, add one, unlock, remove an authenticator or PIN. There is no list: addresses are stored encrypted.
 
 **Config.** Change how people sign in, the rules for passwords and wrong tries, sessions, limits and mails.

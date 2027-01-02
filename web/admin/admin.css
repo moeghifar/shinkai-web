@@ -263,3 +263,65 @@ body:has(.pending:not([hidden])) .page { padding-bottom: 120px; }
 .has .icon { width: 16px; height: 16px; color: var(--green); stroke-width: 2; }
 body:has(#review-dialog[open]) .pending { visibility: hidden; } /* one Save on the screen, not two gold buttons */
 
+
+/* ---------- dashboard ---------- */
+
+.state__list dt small { display: block; color: var(--ink-2); font-size: 12.5px; line-height: 17px; }
+.state__list dt:has(small) { color: var(--ink); font-weight: 550; }
+.dash__problem { margin-top: 16px; }
+.dash { margin-top: 16px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.dash > .chart { grid-column: span 3; }
+.dash > .split { grid-column: span 2; }
+.dash > .split:nth-last-child(-n+2) { grid-column: span 3; }
+.dash h2, .activity h2 { font-size: 16px; line-height: 24px; font-weight: 650; }
+
+.chart { padding: 20px 24px; }
+.chart header p, .activity header p { margin-top: 2px; color: var(--ink-2); font-size: 13.5px; line-height: 19px; text-wrap: pretty; }
+.chart__frame { position: relative; margin-top: 18px; }
+.chart__top { position: absolute; right: 0; top: -6px; padding-left: 6px; background: var(--surface); color: var(--ink-2); font-size: 12px; line-height: 16px; }
+.chart__plot { width: 100%; height: auto; overflow: visible; }
+.chart__grid { stroke: var(--line); stroke-width: 1; }
+.chart__bar { fill: var(--gold); }
+.chart__bar--none { fill: var(--line-strong); }
+.chart__bar.is-on, .chart__bar:focus-visible { fill: var(--ink); outline: none; }
+.chart__hit { fill: transparent; }
+.chart__days { margin-top: 6px; display: flex; justify-content: space-between; color: var(--ink-2); font-size: 12px; line-height: 16px; }
+.chart__say { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 20px; font-weight: 550; }
+.chart__none { margin-top: 16px; color: var(--ink-2); }
+
+.split { padding: 20px 24px 12px; }
+.split dl { margin-top: 8px; }
+.split dl > div { padding: 10px 0 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; border-top: 1px solid var(--line); }
+.split dl > div:first-child { border-top: 0; }
+.split dt { color: var(--ink-2); font-size: 14px; line-height: 20px; }
+.split dd { font-weight: 650; font-size: 14px; line-height: 20px; }
+.split dd small { color: var(--ink-2); font-weight: 400; font-size: 12.5px; }
+.split__bar { grid-column: 1 / -1; width: 100%; height: 6px; }
+.split__track { fill: var(--sunken); }
+.split__fill { fill: var(--gold); }
+.is-bad .split__fill { fill: var(--red-line); }
+.is-bad dd { color: var(--red); }
+
+.activity { margin-top: 16px; overflow: hidden; }
+.activity header { padding: 20px 24px 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.activity header > div:first-child { flex: 1 1 320px; max-width: 72ch; }
+.activity__scroll { max-height: 520px; overflow: auto; border-top: 1px solid var(--line); scrollbar-width: thin; }
+.activity table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.activity th { position: sticky; top: 0; z-index: 1; padding: 10px 12px; background: var(--sunken); color: var(--ink-2); font-weight: 650; font-size: 13px; text-align: left; white-space: nowrap; box-shadow: 0 1px 0 var(--line); }
+.activity td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
+.activity tr:first-child td { border-top: 0; }
+.activity th:first-child, .activity td:first-child { padding-left: 24px; }
+.activity th:last-child, .activity td:last-child { padding-right: 24px; }
+.activity td:first-child { color: var(--ink-2); white-space: nowrap; }
+.activity td small { color: var(--ink-2); font-size: 13px; }
+.activity tbody tr:hover { background: light-dark(#FBFAF7, #262219); }
+.activity__none { padding: 28px 24px; border-top: 1px solid var(--line); color: var(--ink-2); }
+
+@media (max-width: 1180px) { .dash > .split { grid-column: span 3; } }
+@media (max-width: 760px) {
+  .dash > .chart, .dash > .split { grid-column: 1 / -1; }
+  .chart, .split { padding-inline: 16px; }
+  .activity header { padding: 16px; }
+  .activity th:first-child, .activity td:first-child { padding-left: 16px; }
+  .activity table { min-width: 620px; }
+}

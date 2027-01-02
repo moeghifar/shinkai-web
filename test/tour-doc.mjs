@@ -9,7 +9,7 @@ const parts = [
   ['The session', ['GET /v1/session']],
   ['Messages', ['Messages']],
   ['The sign-in page', ['Sign-in page']],
-  ['The console', ['GET /api/me', 'GET /api/admin/overview', 'POST /api/admin/people/find', 'POST /api/admin/people', 'POST /api/admin/people/:id/unlock', 'POST /api/admin/people/:id/reset-mfa', 'GET /api/admin/config', 'POST /api/admin/config', 'Console']],
+  ['The console', ['GET /api/me', 'GET /api/admin/dashboard', 'Activity', 'GET /api/admin/overview', 'POST /api/admin/people/find', 'POST /api/admin/people', 'POST /api/admin/people/:id/unlock', 'POST /api/admin/people/:id/reset-mfa', 'GET /api/admin/config', 'POST /api/admin/config', 'Console']],
   ['The showcase', ['GET /api/app', 'GET /api/showcase', 'POST /api/showcase/person', 'Design']],
 ];
 const known = parts.flatMap((p) => p[1]);

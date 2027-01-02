@@ -2,7 +2,7 @@
 
 Every feature used once in a real browser, as a person would, against a real engine, database and mail server. Each run is filmed: the videos have an id, and every result below names the video that shows it.
 
-**Result: 59 of 59 checks passed** in 10 videos, with the engine at `main`, commit `fb13f0b`, on 2 January 2027. Browser: Chromium. Not covered: Firefox, Safari, real phones, screen readers.
+**Result: 65 of 65 checks passed** in 11 videos, with the engine at `main`, commit `fb13f0b`, on 2 January 2027. Browser: Chromium. Not covered: Firefox, Safari, real phones, screen readers.
 
 Run it again: `TOUR=/some/folder PLAYWRIGHT=… CHROME=… test/run.sh`, then `node test/tour-doc.mjs /some/folder/results.json > docs/e2e.md`. The script is [test/tour.mjs](../test/tour.mjs). The videos are not kept in the repository: the run writes them into the folder, as `V01-first-sign-in.mp4` and so on.
 
@@ -20,6 +20,7 @@ Run it again: `TOUR=/some/folder PLAYWRIGHT=… CHROME=… test/run.sh`, then `n
 | V08 | Console: change the config, review, save; what is refused | passed |
 | V09 | Every page of the sign-in and the design, light and dark, desk and phone | passed |
 | V10 | Wrong authenticator codes: three tries, ten seconds, three rounds, then the login ends | passed |
+| V11 | Console: the dashboard, with numbers from the tables and the activity of people and operators | passed |
 
 ## The login API
 
@@ -110,6 +111,22 @@ All 2 checks passed.
 
 - Without a sign-in the console shows nothing but the way to the sign-in page. (V06)
 - Somebody who is signed in but no operator sees no console, and every console call answers 403. (V06)
+
+### `GET /api/admin/dashboard`
+
+All 4 checks passed.
+
+- The first page of the console counts accounts, people signed in today and now, and blocks. (V11)
+- New accounts are drawn for each of the last 30 days and last sign-ins for 14; a bar says its day and number under the pointer and with the keyboard. (V11)
+- Accounts by state, what protects them, sessions, codes and mails, and who is slowed down now are shown as shares. (V11)
+- Without an operator's session the numbers and the activity are closed (401). (V11)
+
+### Activity
+
+All 2 checks passed.
+
+- Every step of a sign-in on this server is listed with time, way and result: the operator's own sign-in stands on top. (V11)
+- What operators did is in the same list: the unlock, the removed authenticator and the config changes of the videos before, with the operator's id and never an address. (V11)
 
 ### `GET /api/admin/overview`
 
