@@ -6,39 +6,29 @@
 
 main h1 { font-weight: 650; font-size: 32px; line-height: 38px; letter-spacing: -0.022em; text-wrap: balance; }
 main h2 { font-weight: 650; font-size: 20px; line-height: 26px; letter-spacing: -0.012em; }
-.sc-lede { max-width: 68ch; margin-top: 10px; color: var(--ink-2); font-size: 17px; line-height: 26px; text-wrap: pretty; }
-.sc-note { max-width: 72ch; margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 20px; }
+.sc-lede { max-width: 720px; margin-top: 10px; color: var(--ink-2); font-size: 17px; line-height: 26px; text-wrap: pretty; }
+.sc-note { max-width: 720px; margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 20px; }
 a.code { font-weight: 600; }
 
 /* ---------- start ---------- */
 
-.sc-ways { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.sc-way {
-  display: grid; gap: 6px; align-content: start; padding: 22px 24px 24px;
-  border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); color: var(--ink-2);
-  text-decoration: none; box-shadow: var(--shadow-low), inset 0 1px 0 var(--top-light);
-  transition: border-color 120ms, transform 120ms;
-}
-.sc-way strong { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 650; font-size: 21px; line-height: 28px; letter-spacing: -0.012em; }
-.sc-way .icon { width: 20px; height: 20px; color: var(--gold); transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.sc-way:hover { border-color: var(--field-line); }
-.sc-way:hover .icon { transform: translateX(4px); }
-.sc-way--main { border-color: var(--ink); background: var(--ink); color: color-mix(in srgb, var(--surface) 80%, var(--ink)); }
-.sc-way--main strong { color: var(--surface); }
-.sc-way--main .icon { color: light-dark(#FFB92E, #A86A00); }
-.sc-way--main:hover { border-color: var(--ink); }
+.sc-go { margin-top: 24px; max-width: 720px; display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; color: var(--ink-2); }
+.sc-go span { flex: 1 1 320px; font-size: 14px; line-height: 20px; }
+.bar__out { margin-left: auto; min-height: 44px; display: flex; align-items: center; color: var(--ink-2); font-weight: 550; text-decoration: none; }
+.bar__out:hover { color: var(--ink); text-decoration: underline; }
 
 .sc-now, .sc-use { margin-top: 56px; }
 .sc-now .rows { margin-top: 12px; max-width: 720px; border-bottom: 1px solid var(--line); }
-.sc-use > p { max-width: 68ch; margin-top: 8px; }
-.sc-files { list-style: none; margin-top: 16px; display: grid; gap: 0; max-width: 860px; }
+.sc-use > p { max-width: 720px; margin-top: 8px; }
+.sc-files { list-style: none; margin-top: 16px; display: grid; gap: 0; max-width: 720px; }
 .sc-files li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
 .sc-files li > a { font-size: 15px; line-height: 22px; }
 .sc-files span { color: var(--ink-2); }
-.sc-codes { margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; }
+.sc-codes { margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .sc-code { border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .sc-code figcaption { padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); font-weight: 550; font-size: 13px; line-height: 18px; }
 .sc-code pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; font: 400 13px/21px var(--mono); }
+.sc-code code { font: inherit; }
 
 /* ---------- example session ---------- */
 
@@ -50,7 +40,7 @@ a.code { font-weight: 600; }
 /* beside the form the calls scroll in their own pane, so a new call never moves the form */
 @media (min-width: 961px) {
   /* and what the example adds keeps its height, whatever it says: the form below must not jump */
-  .prop { min-height: 124px; flex-wrap: nowrap; }
+  .prop { min-height: 128px; flex-wrap: nowrap; }
   .prop__buttons { flex: none; flex-direction: column; align-items: stretch; }
   .phone { flex: none; flex-wrap: nowrap; }
   .run__log { position: sticky; top: 16px; display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: max(480px, calc(100dvh - 32px)); }
@@ -196,7 +186,7 @@ a.code { font-weight: 600; }
 .sheet .field { max-width: 360px; }
 
 @media (max-width: 900px) {
-  .sc-ways, .sc-codes, .sheets { grid-template-columns: minmax(0, 1fr); }
+  .sc-codes, .sheets { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .nav a { padding-inline: 8px; white-space: nowrap; }

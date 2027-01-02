@@ -5,8 +5,6 @@
 .si-stage {
   /* anchored at the top, not centred by its height: the title and the first field stay where they are from step to step */
   display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; padding: clamp(24px, 14dvh, 144px) 24px 24px;
-  /* a little warm light behind the card: the only place where the gold is air and not ink */
-  background: radial-gradient(36rem 28rem at 50% 42%, light-dark(rgb(196 138 20 / 0.16), rgb(255 185 46 / 0.07)), transparent 72%);
 }
 
 .si {
@@ -15,7 +13,7 @@
   box-shadow: var(--shadow-card), inset 0 1px 0 var(--top-light);
   overflow: hidden;
 }
-.si__panel { padding: 32px 40px 20px; }
+.si__panel { padding: 32px 40px 12px; }
 .si__noscript { padding: 32px 40px; }
 .si .steps { min-height: 24px; white-space: nowrap; }
 .si .app { min-width: 0; }
@@ -48,13 +46,8 @@
 .si__late { opacity: 0; animation: si-late 1ms linear 200ms forwards; } /* only a slow server shows it */
 @keyframes si-late { to { opacity: 1; } }
 
-.si__quiet {
-  min-height: 48px; padding: 2px 14px;
-  border-top: 1px solid var(--line); background: light-dark(#FAF9F6, #1C1915);
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  color: var(--ink-2); font-size: 13px; line-height: 18px;
-}
-.si__quiet svg { width: 18px; height: 18px; }
+/* who made the page: one quiet line under the form, in the same column as everything above it */
+.si__quiet { padding: 0 40px 22px; color: var(--ink-2); font-size: 13px; line-height: 18px; }
 .si__quiet a { color: inherit; padding: 15px 0; white-space: nowrap; }
 .si__quiet a:hover { color: var(--ink); }
 
@@ -95,9 +88,7 @@
   .si { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; max-width: none; border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
   .si__panel { padding: 0; }
   .si__title { font-size: 24px; line-height: 30px; }
-  .si__quiet { align-self: end; align-items: flex-start; justify-content: flex-start; padding: 16px 0 0; border: 0; background: none; }
-  .si__quiet svg { margin-top: 1px; }
-  .si__quiet a { padding: 13px 0; }
+  .si__quiet { align-self: end; padding: 16px 0 0; }
 
   .si__form:has(.si__setup) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
   .si__form:has(.si__setup) > .si__body, .si__setup, .si__key { display: contents; }
@@ -121,7 +112,6 @@
 }
 @container si-page (max-width: 359px) {
   .si-stage { padding-inline: 16px; }
-  .si .steps__bar { display: none; }
   .si__title { font-size: 22px; }
   .si__setup > .si__open, .si__key > .btn { font-size: 14px; line-height: 18px; white-space: normal; text-align: center; }
   .si__codes { padding-inline: 10px; font-size: 12px; }

@@ -5,7 +5,9 @@ This product contains:
 
 - QR Code Generator for JavaScript (web/shared/qrcode.js), Copyright (c) 2009 Kazuhiko Arase, MIT License,
   https://github.com/kazuhikoarase/qrcode-generator
-- Instrument Sans (web/shared/fonts/instrument-sans-latin.woff2), Copyright 2022 The Instrument Sans Project Authors
-  (https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1, see web/shared/fonts/OFL.txt
-- JetBrains Mono (web/shared/fonts/jetbrains-mono-latin.woff2), Copyright 2020 The JetBrains Mono Project Authors
-  (https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1, see web/shared/fonts/OFL.txt
+- Atkinson Hyperlegible Next (web/shared/fonts/atkinson-hyperlegible-next-latin.woff2), Copyright 2020-2024 The Atkinson
+  Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next), SIL Open Font License 1.1,
+  see web/shared/fonts/OFL.txt
+- Atkinson Hyperlegible Mono (web/shared/fonts/atkinson-hyperlegible-mono-latin.woff2), Copyright 2020-2024 The Atkinson
+  Hyperlegible Mono Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next-mono), SIL Open Font License 1.1,
+  see web/shared/fonts/OFL.txt

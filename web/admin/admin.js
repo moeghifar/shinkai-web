@@ -104,7 +104,6 @@ export async function boot() {
     const me = res.ok ? await res.json() : {};
     if (!me.operator) return gate(res.ok ? 'stranger' : 'offline'), null;
     $('me-email').textContent = me.email;
-    $('me-letter').textContent = me.email[0].toUpperCase();
     $('me').hidden = false;
     $('service').textContent = me.service_name;
     $('service').hidden = !me.service_name || me.service_name === 'Shinkai'; // beside "Shinkai Admin" it would say the same twice

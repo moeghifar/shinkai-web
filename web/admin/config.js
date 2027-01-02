@@ -537,7 +537,7 @@ async function review(button, save) {
       unsure(a.changes).length ? h('div', { class: 'notice engine-note' }, icon('info'), h('div', {}, h('strong', { text: 'Check these yourself' }), h('p', { text: `The console can't tell whether they make signing in weaker: ${unsure(a.changes).join(', ')}.` }))) : false,
       // What the engine says about the new config is a note: it also speaks up when a login gets stronger but could be stronger still.
       fresh.length ? h('div', { class: 'notice engine-note' }, icon('info'), h('div', {}, h('strong', { text: 'The engine notes about the new config' }), h('ul', { class: 'review-list' }, fresh.map((w) => h('li', { text: `${w.path ? `${w.path}: ` : ''}${w.message}` }))))) : false,
-      known.length ? h('p', { class: 'review-note' }, 'As before, the engine advises: ', known.map((w) => `${w.path}: ${w.message}`).join('; '), '.') : false,
+      known.length ? h('div', { class: 'review-note' }, 'As before, the engine advises:', h('ul', { class: 'review-list' }, known.map((w) => h('li', {}, w.path && h('code', { class: 'code', text: w.path }), w.path ? ` ${w.message}` : w.message)))) : false,
       h('p', { class: 'review-note', text: `Saving replaces ${file} on the server. The version before stays beside it as ${file}.previous. The showcase uses the new file within seconds, an app of your own when it reads the file again. Operators keep signing in here with password and authenticator, whatever this file says.` }));
     $('save').hidden = false;
     $('save').className = `btn ${weak.length ? 'btn--danger-solid' : 'btn--primary'}`;
