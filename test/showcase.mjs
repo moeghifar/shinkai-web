@@ -104,6 +104,16 @@ try {
   await view(p, 'codes');
   assert.equal(await p.locator('.si__codes li').count(), 10);
   await place(p, 'codes');
+  // the codes are shown only now: a reload, or another example person, asks first, and "stay" keeps them
+  const asked = [];
+  const stay = (d) => { asked.push(d.type()); d.dismiss(); };
+  p.on('dialog', stay);
+  await p.evaluate(() => { location.reload(); });
+  await p.waitForFunction(() => true); await p.waitForTimeout(300);
+  await p.click('#person'); await p.waitForFunction(() => !document.querySelector('#person').disabled);
+  p.off('dialog', stay);
+  assert.deepEqual(asked, ['beforeunload', 'confirm']);
+  assert.equal(await p.locator('.si__codes li').count(), 10, 'the codes are still there');
   await p.click('#replay');
   await p.waitForFunction(() => document.querySelectorAll('.call--tried').length === 2);
   assert.match(await text(p, '.call--tried:last-child'), /old ticket again[\s\S]*401[\s\S]*used up[\s\S]*LOGIN-EXPIRED/);
@@ -157,7 +167,7 @@ try {
   }
   assert.match(await text(phone, '.si__main'), /Try again in \d+:\d\d/);
   assert.ok(await phone.locator('.si__main').isDisabled());
-  assert.match(await text(phone, '#password-msg'), /^Too many tries\./);
+  assert.match(await text(phone, '#password-msg'), /^Too many sign-ins in a short time/);
   await place(phone, 'paused');
   await shot(phone, 'phone-wait');
   samePlaces('the page alone at phone size');
@@ -216,7 +226,7 @@ try {
   assert.match(await text(desk, '#add-an-authenticator .frame.dark'), /Open authenticator app/);
   await desk.goto(`${U}/design`);
   assert.equal(await desk.locator('.pairs .fails').count(), 0, 'a colour pair is below its contrast');
-  assert.ok(await desk.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "Instrument Sans"'); }));
+  assert.ok(await desk.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px "Atkinson Hyperlegible Next"'); }));
   await shot(desk, 'design');
 
   assert.deepEqual(problems, []);

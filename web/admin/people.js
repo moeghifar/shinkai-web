@@ -11,6 +11,7 @@ const date = (d) => when.format(new Date(d)).replace(' at ', ', ');
 const badge = (kind, text, iconName) => h('span', { class: `badge badge--${kind}` }, iconName && icon(iconName), text);
 const row = (name, ...value) => h('div', {}, h('dt', { text: name }), h('dd', {}, ...value));
 const quiet = (text) => h('span', { class: 'quiet-text', text });
+const has = (text) => h('span', { class: 'has' }, icon('check'), text); // a fact, not a state: the badge is for what decides the call
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 const tries = { identifier_password: 'wrong passwords', pin: 'wrong PINs', mfa_authenticator: 'wrong authenticator codes', recovery_codes: 'wrong recovery codes', email_otp: 'wrong codes', phone_otp: 'wrong codes' };
@@ -27,7 +28,6 @@ function show(p, name, said) {
   id = p.id;
   email = name;
   const who = first(name), Who = cap(who), wrong = tries[p.blocked_by] ?? 'wrong tries';
-  $('person-letter').textContent = name[0].toUpperCase();
   $('person-name').textContent = name;
   fill($('person-badges'), 
     p.blocked_until ? badge('bad', 'Blocked', 'lock') : false,
@@ -53,10 +53,10 @@ function show(p, name, said) {
   const pips = h('span', { class: 'pips', 'aria-hidden': 'true' },
     Array.from({ length: p.recovery_codes }, (_, i) => h('i', { class: i < p.recovery_codes_left ? '' : 'is-used' })));
   fill($('methods'), 
-    row('Password', p.password ? badge('ok', 'Set', 'check') : badge('plain', 'None')),
-    row('Authenticator', ...(p.mfa_since ? [badge('ok', 'Set up', 'check'), date(p.mfa_since).split(',')[0]] : [badge('plain', 'Not set up')])),
+    row('Password', p.password ? has('Set') : quiet('None')),
+    row('Authenticator', ...(p.mfa_since ? [has('Set up'), quiet(date(p.mfa_since).split(',')[0])] : [quiet('Not set up')])),
     p.recovery_codes ? row('Recovery codes', `${p.recovery_codes_left} of ${p.recovery_codes} left`, p.recovery_codes <= 20 && pips) : false,
-    p.pin || p.pin_in_use ? row('PIN', p.pin ? badge('ok', 'Set', 'check') : badge('plain', 'Not set up'), !p.pin_in_use && quiet('The config asks for no PIN')) : false);
+    p.pin || p.pin_in_use ? row('PIN', p.pin ? has('Set') : quiet('Not set up'), !p.pin_in_use && quiet('The config asks for no PIN')) : false);
 
   // Only what can do something for this person is offered.
   const action = (name, title, text, button) => h('div', { class: 'action' },
@@ -131,6 +131,7 @@ $('find').addEventListener('submit', async (event) => {
   const restore = busy($('find-button'), 'Finding…');
   try {
     show(await call('/api/admin/people/find', { identifier: who }), who);
+    overview(); // the counts above are as old as the page: a block that started since then shows on the person and must show there too
   } catch (e) {
     $('person').hidden = true;
     $('empty').hidden = false;

@@ -203,7 +203,7 @@ async function press(button, working, job) {
   props();
 }
 
-$('person').addEventListener('click', () => press($('person'), 'Creating…', async () => {
+$('person').addEventListener('click', () => !ui.stay() && press($('person'), 'Creating…', async () => {
   $('person-msg').hidden = true;
   const res = await fetch('/api/showcase/person', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', cache: 'no-store' });
   const answer = await res.json();

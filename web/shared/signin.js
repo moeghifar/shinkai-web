@@ -97,6 +97,14 @@ const problems = {
   'PIN-VALIDATION': 'This PIN is too easy to guess. Choose another one.',
   'LOGIN-EXPIRED': 'This sign-in took too long. Start again.',
   'PIN-LOCKED': 'Too many wrong PINs. Start again.',
+  'MFA-LOCKED': 'Too many wrong codes. Start again with your password.',
+};
+// A wait says what is paused: a person who typed the right password is not told about wrong tries.
+const waits = {
+  'LOGIN-RATE-LIMITED': 'Too many sign-ins in a short time. The button shows when the next one works.',
+  'MFA-INVALID': 'This code is wrong. The button shows when you can try the next one.',
+  'MFA-RATE-LIMITED': 'Too many wrong codes. Codes from the app are paused: the button shows for how long.',
+  'PIN-INVALID': 'This PIN is wrong. The button shows when you can try again.',
 };
 
 // --- the page ---
@@ -126,6 +134,7 @@ export function signIn(root, opts = {}) {
   let views = 0;
   let busy = false;
   let cleanup = [];
+  let unsaved = null; // while recovery codes are shown: () => true until the box is ticked
 
   const tile = h('span', { class: 'app__tile', 'aria-hidden': 'true' });
   const name = h('span');
@@ -142,8 +151,8 @@ export function signIn(root, opts = {}) {
     h('section', { class: 'si__panel', 'aria-labelledby': title.id },
       h('div', { class: 'panel__top' }, h('div', { class: 'app' }, tile, name), steps),
       h('div', { class: 'si__head' }, title, sub), form, said),
-    h('p', { class: 'si__quiet' }, mark(), h('span', {}, 'Sign-in by Shinkai, an open-source login engine. ',
-      h('a', { href: 'https://github.com/moeghifar/shinkai' }, 'Read the docs'))));
+    h('p', { class: 'si__quiet' }, 'Sign-in by Shinkai, an open-source login engine. ',
+      h('a', { href: 'https://github.com/moeghifar/shinkai' }, 'Read the docs')));
 
   function setApp(text) {
     app = text;
@@ -186,8 +195,7 @@ export function signIn(root, opts = {}) {
     if (done) steps.replaceChildren(h('span', { class: 'badge badge--ok' }, icon('check'), 'Signed in'));
     else if (is === 'loading' || is === 'offline') steps.replaceChildren();
     else {
-      steps.replaceChildren(`Step ${proven + 1}`, h('span', { class: 'steps__bar', 'aria-hidden': 'true' },
-        Array.from({ length: proven + 1 }, (_, i) => h('i', { class: i < proven ? 'is-done' : 'is-now' }))));
+      steps.replaceChildren(`Step ${proven + 1}`); // no bar: only the server knows how many follow
     }
     if (focus) (fields.find((f) => !f.input.value && f.input.type !== 'checkbox')?.input ?? title).focus();
     opts.onView?.(is);
@@ -215,7 +223,8 @@ export function signIn(root, opts = {}) {
   }
 
   // An error belongs next to its field, and the focus goes back there.
-  function complain(text, f = fields.at(-1)) {
+  // wrong false: the field is not marked as wrong, only the message stands there.
+  function complain(text, f = fields.at(-1), wrong = true) {
     if (!f) { // a form without fields
       f = { msg: h('p', { class: 'msg msg--error', role: 'alert' }) };
       body.append(f.msg);
@@ -223,7 +232,7 @@ export function signIn(root, opts = {}) {
     f.msg.replaceChildren(icon('alert'), h('span', {}, text));
     f.msg.hidden = false;
     if (!f.input) return;
-    f.input.setAttribute('aria-invalid', 'true');
+    if (wrong) f.input.setAttribute('aria-invalid', 'true');
     f.input.setAttribute('aria-describedby', [f.help?.id, f.msg.id].filter(Boolean).join(' '));
     if (focus) f.input.focus();
   }
@@ -257,10 +266,10 @@ export function signIn(root, opts = {}) {
   function fail(e) {
     for (const f of fields) if (f.secret) f.input.value = '';
     if (!(e instanceof ShinkaiError)) return complain('No connection to the server. Check your network, then try again.');
-    if (e.code === 'LOGIN-EXPIRED' || e.code === 'PIN-LOCKED') begin(first);
+    if (e.code === 'LOGIN-EXPIRED' || e.code === 'PIN-LOCKED' || e.code === 'MFA-LOCKED') begin(first);
     if (!e.retryAfter) return complain(problems[e.code] ?? `${e.message}.`);
-    complain(['Too many tries. Sign-in is paused: the button shows for how long.',
-      h('span', { class: 'visually-hidden' }, ` About ${span(e.retryAfter)}.`)]);
+    complain([waits[e.code] ?? 'Too many tries. Sign-in is paused: the button shows for how long.',
+      h('span', { class: 'visually-hidden' }, ` About ${span(e.retryAfter)}.`)], undefined, e.code !== 'LOGIN-RATE-LIMITED');
     const label = main.textContent;
     main.disabled = true;
     countdown(e.retryAfter, (left) => main.replaceChildren(icon('clock'), `Try again in ${clockTime(left)}`), () => {
@@ -290,7 +299,7 @@ export function signIn(root, opts = {}) {
     });
     const secret = password && field('password', 'Password', { type: 'password', autocomplete: 'current-password', maxlength: 256 });
     view({
-      is: 'start', heading: 'Sign in', text: `to continue to ${app}`,
+      is: 'start', heading: 'Sign in', text: `to ${app}`,
       rows: [identifier, secret].filter(Boolean),
       button: password ? 'Sign in' : 'Send me a code',
       links: options.first_steps.filter((o) => o !== first).map((o) => link(`${way(o).use} instead`, () => { if (!busy) { email = identifier.input.value.trim(); begin(o); } })),
@@ -417,7 +426,13 @@ export function signIn(root, opts = {}) {
       button: 'Continue',
       submit: () => (saved.input.checked ? run(home) : complain('Save the codes first, then tick the box.', saved)),
     });
-    cleanup.push(() => URL.revokeObjectURL(file));
+    // The codes can't be shown a second time, so leaving the page before the tick asks first. Not in a gallery (focus: false).
+    const ask = (event) => { if (unsaved?.()) event.preventDefault(); };
+    if (focus) {
+      unsaved = () => !saved.input.checked;
+      addEventListener('beforeunload', ask);
+    }
+    cleanup.push(() => { URL.revokeObjectURL(file); removeEventListener('beforeunload', ask); unsaved = null; });
   }
 
   // Scripts can't read the cookies, so the server says who is signed in. False: nobody.
@@ -467,6 +482,8 @@ export function signIn(root, opts = {}) {
 
   return {
     boot, begin, follow, fail, home,
+    // True if recovery codes are shown, not yet saved, and the person chose to stay with them. Ask before replacing the form.
+    stay: () => Boolean(unsaved?.()) && !confirm('These recovery codes are shown only now. Leave without saving them?'),
     // For a page around it, such as the example session and the gallery:
     use(known) { options = { ...options, ...known }; return this; },
     fill(identifier, password) { // what was made elsewhere goes into the form
