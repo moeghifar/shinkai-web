@@ -61,7 +61,19 @@ try {
   assert.ok(await budi.locator('#work').isHidden());
   await shot(budi, 'gate-signin');
   await firstLogin(budi, 'budi@example.com', 'kopi hitam tanpa gula');
+  // the dashboard is the first page: counts from the tables, and what happened on this server
   await budi.goto(U); await work(budi);
+  assert.match(await budi.textContent('#kpis'), /1\s*account[\s\S]*signed in today[\s\S]*signed in now[\s\S]*blocked now/);
+  assert.equal(await budi.locator('#chart-new .chart__bar').count(), 30);
+  assert.equal(await budi.locator('#chart-signins .chart__bar').count(), 14);
+  assert.match(await budi.textContent('#split-methods'), /Password\s*1\s*100%[\s\S]*Authenticator app\s*1\s*100%/);
+  assert.match(await budi.textContent('#events'), /Person[\s\S]*Done/); // Budi's own sign-in
+  await budi.locator('#chart-new .chart__bar').last().focus();
+  assert.match(await budi.textContent('#chart-new .chart__say'), /: 1 new account$/);
+  await budi.check('[name=by][value=operator]', { force: true });
+  assert.match(await budi.textContent('#events-none'), /No event of this kind/);
+  await shot(budi, 'dashboard', true);
+  await budi.goto(U + '/people'); await work(budi);
   assert.equal(await budi.textContent('#me-email'), 'budi@example.com');
   await budi.waitForSelector('#state:not([hidden])');
   assert.match(await budi.textContent('#overview'), /1\s*account/);
@@ -95,12 +107,12 @@ try {
   await ani.goto(`${U}/favicon.svg`);
   await firstLogin(ani, 'ani@example.com', 'teh manis pagi hari sekali');
   const aniID = (await direct(ani, '/v1/session'))[1].account_id;
-  const closed = [['/api/admin/overview'], ['/api/admin/config'], ['/api/admin/config', { version: 'x', changes: { service_name: 'Mine' }, save: true }],
+  const closed = [['/api/admin/overview'], ['/api/admin/dashboard'], ['/api/admin/config'], ['/api/admin/config', { version: 'x', changes: { service_name: 'Mine' }, save: true }],
     ['/api/admin/people/find', { identifier: 'budi@example.com' }], ['/api/admin/people', { email: 'x@example.com', password: 'teh manis pagi hari sekali' }],
     ...['unlock', 'reset-pin', 'reset-mfa'].map((a) => [`/api/admin/people/${aniID}/${a}`, {}])];
   for (const [path, body] of closed) assert.equal((await direct(ani, path, body))[0], 403, path);
   assert.deepEqual((await direct(ani, '/api/me'))[1], { operator: false });
-  for (const path of ['/', '/config']) {
+  for (const path of ['/', '/people', '/config']) {
     await ani.goto(U + path);
     await said(ani, '#gate-title', /not an operator/);
     assert.ok(await ani.locator('#work').isHidden());
@@ -232,9 +244,9 @@ try {
   // phones, light and dark: nothing is wider than the screen
   for (const colorScheme of ['light', 'dark']) for (const width of [320, 390]) {
     await budi.emulateMedia({ colorScheme }); await budi.setViewportSize({ width, height: 844 });
-    for (const path of ['/', '/config', '/config#all']) {
+    for (const path of ['/', '/people', '/config', '/config#all']) {
       await budi.goto(U + path); await work(budi);
-      if (path === '/') { await budi.fill('#who', 'ani@example.com'); await budi.click('#find-button'); await budi.waitForSelector('#person:not([hidden])'); }
+      if (path === '/people') { await budi.fill('#who', 'ani@example.com'); await budi.click('#find-button'); await budi.waitForSelector('#person:not([hidden])'); }
       if (path === '/config') { await budi.fill(min, '20'); await budi.click('#review'); await budi.waitForSelector('#review-dialog[open]'); }
       assert.ok(await budi.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} is wider than ${width}`);
       await shot(budi, `phone-${path.replace(/\W+/g, '') || 'people'}-${colorScheme}-${width}`);

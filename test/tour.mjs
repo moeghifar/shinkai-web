@@ -328,7 +328,7 @@ const scenarios = [
     await say(p, 'The console is closed until an operator signs in');
     operator.key = await firstSignIn(p, ADMIN, operator);
     await check('POST /v1/login', 'Operators always sign in with password and authenticator, whatever the config file says.', async () => assert.match(await text(p, '.si__facts'), /password, then authenticator app/));
-    await p.click('text=Open the console'); await work(p); await p.waitForSelector('#state:not([hidden])');
+    await p.click('text=Open the console'); await work(p); await p.goto(`${ADMIN}/people`); await work(p); await p.waitForSelector('#state:not([hidden])');
     await check('GET /api/admin/overview', 'The head of the console counts accounts, blocks, people signed in and messages.', async () => assert.match(await text(p, '#overview'), /\d+\s*accounts?[\s\S]*blocked now[\s\S]*signed in/));
     await say(p, 'The console: counts on top, then one job, finding a person');
     await typeSlow(p, '#who', 'nobody@example.com'); await p.click('#find-button'); await said(p, '#who-problem', /No account has this address/);
@@ -368,7 +368,7 @@ const scenarios = [
     await say(q, 'The account is blocked now, for everybody who tries', 2200);
 
     const p = await film();
-    await laterSignIn(p, ADMIN, operator); await p.goto(ADMIN); await work(p);
+    await laterSignIn(p, ADMIN, operator); await p.goto(`${ADMIN}/people`); await work(p);
     await say(p, 'Ani calls the operator: "I can\'t get in"');
     await typeSlow(p, '#who', ani.email); await p.click('#find-button'); await p.waitForSelector('#block .notice--bad');
     await check('POST /api/admin/people/find', 'After 10 wrong passwords the account is blocked; the console shows until when and why, and the count on top follows.', async () => {
@@ -512,6 +512,38 @@ const scenarios = [
       assert.deepEqual(answers, Array(6).fill('ok'));
     });
     await say(p, 'Six right passwords in a row: none is refused', 2200);
+  }],
+
+  ['V11', 'console-dashboard', 'Console: the dashboard, with numbers from the tables and the activity of people and operators', async () => {
+    const p = await film();
+    await laterSignIn(p, ADMIN, operator); await p.goto(ADMIN); await work(p);
+    await check('GET /api/admin/dashboard', 'The first page of the console counts accounts, people signed in today and now, and blocks.', async () => assert.match(await text(p, '#kpis'), /\d+\s*accounts?[\s\S]*signed in today[\s\S]*signed in now[\s\S]*blocked now/));
+    await say(p, 'The dashboard: the login in numbers, counted from the database', 2400);
+    await check('GET /api/admin/dashboard', 'New accounts are drawn for each of the last 30 days and last sign-ins for 14; a bar says its day and number under the pointer and with the keyboard.', async () => {
+      assert.equal(await p.locator('#chart-new .chart__bar').count(), 30); assert.equal(await p.locator('#chart-signins .chart__bar').count(), 14);
+      await p.locator('#chart-new .chart__hit').last().hover(); assert.match(await text(p, '#chart-new .chart__say'), /: \d+ new accounts?$/);
+    });
+    await say(p, 'New accounts by day: the bar under the pointer says its number', 2400);
+    await p.locator('#c-status').scrollIntoViewIfNeeded();
+    await check('GET /api/admin/dashboard', 'Accounts by state, what protects them, sessions, codes and mails, and who is slowed down now are shown as shares.', async () => {
+      assert.match(await text(p, '#split-status'), /Active[\s\S]*Never signed in/); assert.match(await text(p, '#split-methods'), /Password[\s\S]*Authenticator app[\s\S]*PIN/);
+      assert.match(await text(p, '#split-sessions'), /In a browser[\s\S]*With a second step/);
+    });
+    await say(p, 'Accounts by state, what protects them, sessions, codes and mails', 2600);
+    await p.locator('#c-activity').scrollIntoViewIfNeeded();
+    await check('Activity', 'Every step of a sign-in on this server is listed with time, way and result: the operator\'s own sign-in stands on top.', async () => assert.match(await text(p, '#events'), /Person[\s\S]*Authenticator app[\s\S]*Done/i));
+    await say(p, 'Activity: every step of every sign-in on this server, newest first', 2600);
+    await p.check('[name=by][value=operator]', { force: true });
+    await check('Activity', 'What operators did is in the same list: the unlock, the removed authenticator and the config changes of the videos before, with the operator\'s id and never an address.', async () => {
+      const list = await text(p, '#events'); assert.match(list, /Config changed/); assert.match(list, /Unlocked/); assert.match(list, /Authenticator removed/); assert.ok(!/@/.test(list));
+    });
+    await say(p, 'Operators only: unlock, removed authenticator, config changes. Ids, never addresses', 2800);
+    const q = await unseen();
+    await q.goto(`${ADMIN}/favicon.svg`);
+    await check('GET /api/admin/dashboard', 'Without an operator\'s session the numbers and the activity are closed (401).', async () => assert.equal(await q.evaluate(async () => (await fetch('/api/admin/dashboard')).status), 401));
+    await q.context().close();
+    await p.click('#refresh'); await p.evaluate(() => scrollTo(0, 0));
+    await say(p, '"Count again" reads everything once more', 2000);
   }],
 ];
 

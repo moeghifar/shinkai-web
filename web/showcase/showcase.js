@@ -1,5 +1,5 @@
 // What both showcase pages need to know about the server, and the start page's short summary of it.
-import { h, ways } from './signin.js';
+import { h, ways, signIn } from './signin.js';
 
 export const about = () => fetch('/api/showcase', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
 
@@ -24,3 +24,11 @@ function load() {
   });
 }
 if (list) load();
+
+// The picture on the start page is the real page code with fixed answers: no call leaves it.
+const shot = document.getElementById('hero-shot');
+if (shot) {
+  const never = new Promise(() => {});
+  signIn(shot, { login: { start: () => never, step: () => never, session: async () => null }, app: 'Kopi Senja', heading: 'h2', focus: false })
+    .use({ first_steps: ['identifier_password'], identifiers: ['email'] }).begin();
+}
